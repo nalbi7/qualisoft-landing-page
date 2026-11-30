@@ -2,6 +2,24 @@
   {
     "source": "blog",
     "title": {
+      "ko": "리드에서 수주까지, Dynamics 365 Sales가 하는 일",
+      "en": "From lead to order: what Dynamics 365 Sales does",
+      "ja": "リードから受注まで、Dynamics 365 Sales の役割",
+      "zh-hans": "从潜在客户到订单：Dynamics 365 Sales 的作用"
+    },
+    "tags": {
+      "ko": ["#Dynamics365", "#다이나믹스365", "#Dynamics365Sales"],
+      "en": ["#Dynamics365", "#Dynamics365Sales", "#CRM"],
+      "ja": ["#Dynamics365", "#Dynamics365Sales", "#CRM"],
+      "zh-hans": ["#Dynamics365", "#Dynamics365Sales", "#CRM"]
+    },
+    "date": "2026-11-30",
+    "href": "https://blog.naver.com/dynamics365/224498298644",
+    "thumb": "blog-224498298644.jpg"
+  },
+  {
+    "source": "blog",
+    "title": {
       "ko": "Microsoft Fabric과 Power BI는 무엇을 하는 제품일까",
       "en": "What do Microsoft Fabric and Power BI actually do?",
       "ja": "Microsoft Fabric と Power BI はどんな製品なのか",
@@ -16,24 +34,6 @@
     "date": "2026-11-23",
     "href": "https://blog.naver.com/dynamics365/224488414883",
     "thumb": "blog-224488414883.jpg"
-  },
-  {
-    "source": "blog",
-    "title": {
-      "ko": "Dynamics 365는 무엇을 하는 제품일까",
-      "en": "What does Dynamics 365 actually do?",
-      "ja": "Dynamics 365 はどんな製品なのか",
-      "zh-hans": "Dynamics 365 是做什么的产品？"
-    },
-    "tags": {
-      "ko": ["#Dynamics365", "#다이나믹스365", "#CRM"],
-      "en": ["#Dynamics365", "#CRM", "#ERP"],
-      "ja": ["#Dynamics365", "#CRM", "#ERP"],
-      "zh-hans": ["#Dynamics365", "#CRM", "#ERP"]
-    },
-    "date": "2026-11-17",
-    "href": "https://blog.naver.com/dynamics365/224480265516",
-    "thumb": "blog-224480265516.jpg"
   },
   {
     "source": "youtube",
