@@ -14,6 +14,7 @@ const solutions = defineCollection({
   schema: z.object({
     order: z.number(),
     name: z.string(),                 // Microsoft 제품 이름 그대로 — 번역하지 않는다 (19-seo-spec §12)
+    navName: z.string().optional(),   // 탑바 메뉴의 짧은 이름 — 여섯 개가 한 줄에 들어가게 (BD-130). 없으면 name
     icon: z.string(),                 // public/ 아래 경로 — MS 공식 아이콘 원본 (D-014)
     color: z.string(),                // 솔루션 색 토큰 (tokens.css --s1 … --s5)
     short: text,                      // 제품 목록 · 메뉴의 한 줄

@@ -1,6 +1,7 @@
 {
   "order": 1,
   "name": "Dynamics 365 CRM",
+  "navName": "CRM",
   "icon": "/assets/ms/d365.svg",
   "color": "var(--s1)",
   "short": {

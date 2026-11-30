@@ -7,7 +7,7 @@
 .menu-btn{color:var(--text)}
 
 /* 언어 메뉴 · 첫 방문 언어 배너 · 상담 언어 안내 — 시안에 그린 판이 없어 사이트에서 새로 둔다 (D-024, BD-007).
-   값은 tokens.css 변수만 쓰고, 떠 있는 창은 솔루션 드롭다운(.dd__menu)과 같은 유리 면 · 열림 동작을 따른다 */
+   값은 tokens.css 변수만 쓰고, 떠 있는 창은 옛 솔루션 드롭다운(BD-024, BD-130에서 뺌)과 같은 유리 면 · 열림 동작을 따른다 */
 .lang{position:relative}
 .lang__menu{position:absolute; top:calc(100% + 10px); right:0; min-width:168px; margin:0; padding:6px; list-style:none;
   border-radius:calc(14px * var(--k)); background:rgba(255,255,255,.96);
@@ -22,7 +22,6 @@
 /* 지구본 — 언어 버튼 · 시트 제목 앞 (BD-052) */
 .globe{flex:none; width:16px; height:16px; color:var(--muted)}
 .lang-btn__cur{color:var(--muted); font-size:13px}
-@media (max-width:1080px){ .nav__end .lang{display:none} }
 
 .langbar{background:var(--tint); box-shadow:inset 0 -1px 0 var(--hair)}
 .langbar__in{display:flex; align-items:center; gap:var(--sp-3); min-height:52px; padding-block:6px}
@@ -41,28 +40,38 @@ a:hover .ext__a, a:focus-visible .ext__a{transform:translate(150%, -150%)}
 a:hover .ext__b, a:focus-visible .ext__b{transform:none}
 @media (prefers-reduced-motion:reduce){ .ext > span{transition:none} }
 
-/* 솔루션 드롭다운 (BD-024) — 시안의 두 칸 · 설명 · 회색 알약 대신: 세로 한 줄에 아이콘 + 이름, 모서리 12px, 유리 면.
-   마우스를 올리면 배경 없이 이름만 굵어지고 칸 안에서 조금 커진다(자리를 밀지 않게 transform). 원본 components.css 의 .dd__menu 를 덮는다 */
-.dd__menu{width:max-content; min-width:260px; grid-template-columns:1fr; gap:0; padding:8px; border-radius:12px;
-  background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 8px 28px rgba(20,20,43,.14), 0 0 0 1px var(--hair)}
-.dd__item{padding:8px 14px 8px 8px; border-radius:8px}
-.dd__item:hover, .dd__item:focus-visible{background:none}
-.dd__item b{font-weight:550; transform-origin:0 50%; transition:transform .2s ease}
-.dd__item:hover b, .dd__item:focus-visible b{font-weight:750; transform:scale(1.06)}
-.dd__item .pm-box{width:34px; height:34px}
-@media (prefers-reduced-motion:reduce){ .dd__item b{transition:none} }
+/* 탑바 솔루션 메뉴 (BD-130, 시안 Docs/_design/mockups/solution-menu-2an.html A안) — 솔루션 여섯 개를 이름 그대로 둔다.
+   여섯 개 + 고객 사례가 한 줄에 들어가도록 간격을 줄인다(글자 양옆 14 → 8px, 항목 사이 4 → 2px. 시안은 10px).
+   머리글 안쪽 폭은 최대 1152px(--max 1200 − 여백 24×2)이라 시안(1200px 가정)보다 좁다 — 실측으로 8px · 1199px 를 정했다.
+   보고 있는 솔루션은 진한 글자 + 머리글 아래 가장자리에 그 솔루션 색 밑줄(Copilot 은 브랜드 색).
+   1199px 이하는 ☰ 메뉴. 그보다 넓어도 한 줄에 안 들어가면(영어 · 테마 버튼이 보일 때 · 다른 글꼴) site.ts 가 .nav--tight 를 붙여 ☰ 로 넘긴다 */
+.nav__links--sols{gap:2px; white-space:nowrap}
+.nav__links--sols a{position:relative; padding:0 8px}
+.nav__links--sols a[aria-current]{color:var(--text); font-weight:650}
+.nav__links--sols a[aria-current]::after{content:""; position:absolute; left:8px; right:8px; bottom:calc((40px - var(--nav-h)) / 2);
+  height:3px; border-radius:3px 3px 0 0; background:var(--c, var(--brand))}
+.nav__sep{flex:none; width:1px; height:18px; margin:0 6px; background:var(--line-2)}
+.nav--tight .nav__links{display:none}
+.nav--tight .menu-btn{display:grid; place-items:center}
+.nav--tight .nav__end .lang{display:none}
+@media (max-width:1199px){
+  .nav__links{display:none}
+  .menu-btn{display:grid; place-items:center}
+  .nav__end .lang{display:none}
+}
 
-/* 모바일 메뉴 (BD-025) — 솔루션은 「솔루션」 줄을 눌러 펼친다(<details>), 언어는 웹 머리글과 같은 드롭다운, 데모 신청은 최대 360px.
-   메뉴 안 .lang__menu 는 버튼 아래 왼쪽에 붙고 위로 열리지 않는다 */
-.mnav__sec{margin:0 0 var(--sp-3)}
-.mnav__sum{display:flex; align-items:center; gap:8px; min-height:48px; font-size:17px; font-weight:650; cursor:pointer; list-style:none}
-.mnav__sum::-webkit-details-marker{display:none}
-/* 꺾쇠는 「솔루션」 바로 왼쪽 — 접혀 있으면 오른쪽을, 펼치면 아래를 본다 (BD-026) */
-.mnav__sum svg{width:14px; height:14px; color:var(--muted); transform:rotate(-90deg); transition:transform .2s var(--ease-out)}
-.mnav__sec[open] .mnav__sum svg{transform:none}
-.mnav__sec ul{margin:0 0 var(--sp-2); padding-left:var(--sp-2)}
-.mnav__sec li a{font-size:16px; font-weight:550; min-height:44px}
+/* 모바일 메뉴 (BD-025) — 언어는 웹 머리글과 같은 드롭다운, 데모 신청은 최대 360px.
+   솔루션은 2열 타일로 늘 펼쳐 둔다 (BD-128, 이전 <details> 접힘 목록). 타일 바탕은 제품 색 12% — 다크에서도 --surface 위라 그대로 맞는다 */
+.mnav__sols{margin:0 0 var(--sp-3)}
+.mnav__solhead{display:flex; align-items:center; min-height:40px; margin-bottom:6px; font-size:14px; font-weight:650; color:var(--muted)}
+.mnav .mtiles{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:0 0 var(--sp-3)}
+.mnav li a.mtile{display:flex; flex-direction:column; align-items:flex-start; gap:6px; height:100%; min-height:98px; padding:12px; border-radius:14px;
+  background:color-mix(in oklab, var(--c, var(--s1)) 12%, var(--surface)); box-shadow:inset 0 0 0 1px var(--hair); color:var(--text); font-weight:400}
+.mnav li a.mtile--cop{background:var(--brand-100)}
+.mtile img{width:28px; height:28px; object-fit:contain}
+.mtile b{font-size:15px; font-weight:700; line-height:1.25}
+.mtile small{font-size:12.5px; line-height:1.4; color:var(--muted)}
+.mnav li a.mtile:active{transform:scale(.98)}
 .mnav__foot{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-3)}
 .mnav__foot .btn{width:100%; max-width:360px; flex:1 1 auto}
 /* 언어 고르기 창 — 머리글 드롭다운과 같은 유리 면 · 글자, 화면 가운데 (BD-026). 지금은 파일 끝에서 바텀 시트로 덮는다 (BD-052) */
@@ -75,7 +84,6 @@ a:hover .ext__b, a:focus-visible .ext__b{transform:none}
 .langdlg a{display:flex; align-items:center; min-height:48px; padding:0 12px; border-radius:10px; text-decoration:none; color:var(--text); font-size:16px}
 .langdlg a:hover{background:var(--tint)}
 .langdlg [aria-current]{color:var(--brand); font-weight:650}
-@media (prefers-reduced-motion:reduce){ .mnav__sum svg{transition:none} }
 /* 넓이를 꽉 채우던 데모 신청 · 카카오 버튼은 최대 360px (BD-025) */
 @media (max-width:640px){ .hero__acts .btn, .band__acts .btn{max-width:240px} }
 
@@ -97,14 +105,12 @@ a:hover .ext__b, a:focus-visible .ext__b{transform:none}
 @keyframes langdlg-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){ .lang__menu a span, .langdlg a span{transition:none} .langdlg[open], .langdlg[open]::backdrop{animation:none} }
 
-/* 머리글 메뉴 (BD-029) — 「솔루션」과 화살표를 붙이고, 호버 · 누름 때 생기던 알약 모양 음영을 모두 뺀다(글자색만 진해진다).
+/* 머리글 메뉴 (BD-029) — 호버 · 누름 때 생기던 알약 모양 음영을 모두 뺀다(글자색만 진해진다).
    언어 버튼의 화살표도 솔루션 화살표처럼 열리면 0.3초 스프링으로 돈다(모바일은 창이 열려 있는 동안) */
-.nav__links .dd > a{padding-right:2px}
-.nav__links .chev{padding:0 6px}
 .nav__links a:hover, .nav__links button:hover, .nav__links a:active, .nav__links button:active,
 .lang-btn:hover, .lang-btn:active, .menu-btn:hover, .menu-btn:active{background:none}
 .lang-btn:hover{color:var(--text)}
-.nav a, .nav button, .mnav__sum{-webkit-tap-highlight-color:transparent}
+.nav a, .nav button{-webkit-tap-highlight-color:transparent}
 .lang-btn svg:not(.globe){transition:transform .2s var(--ease-out)}
 @media (prefers-reduced-motion:reduce){ .lang-btn svg{transition:none} }
 
@@ -147,3 +153,5 @@ img.on-dark{filter:brightness(0) opacity(.78)}
 .langdlg[open]{animation:langdlg-up .28s var(--ease-out)}
 @keyframes langdlg-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){ .langdlg[open]{animation:none} }
+/* 태블릿 폭(640px~☰ 전환 폭)의 휴대폰 메뉴 — 타일 3열 (BD-128) */
+@media (min-width:640px){ .mnav .mtiles{grid-template-columns:repeat(3, minmax(0, 1fr))} }

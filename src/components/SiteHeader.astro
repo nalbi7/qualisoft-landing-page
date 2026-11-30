@@ -1,10 +1,11 @@
 ---
-// 머리글 — Docs/14-information-architecture.md §5 「헤더」, 시안 home-2an.html. 1080px 이하는 메뉴 버튼이 시트를 연다.
-// 「솔루션」 글자는 첫 솔루션 상세로, 화살표는 여섯 솔루션의 세로 목록(아이콘 + 이름)을 연다 (BD-024)
+// 머리글 — Docs/14-information-architecture.md §5 「헤더」, 시안 home-2an.html. 1199px 이하는 메뉴 버튼이 시트를 연다 — 더 넓어도 한 줄에 안 들어가면 site.ts 가 ☰ 로 넘긴다 (BD-130, 이전 1080px).
+// 탑바는 솔루션 여섯 개를 이름으로 바로 보여 준다 (2026-11-30 사용자 결정 A안, BD-130 · 이전 「솔루션 ⌄」 드롭다운 BD-024)
+// 휴대폰 메뉴의 솔루션은 펼치지 않아도 보이는 2열 타일 — 아이콘 · 이름 · 한 줄 설명 (2026-11-30 사용자 결정, BD-128 · 이전 <details> 접힘 목록 BD-025)
 import { getCollection } from 'astro:content';
 import DemoButton from './DemoButton.astro';
 import NewWindow from './NewWindow.astro';
-import { useT } from '../i18n';
+import { useT, tx } from '../i18n';
 import { url, lurl, ROUTES, HAS_CASES, type SolutionSlug } from '../config/routes';
 import { LINKS } from '../config/site';
 import { LOCALES } from '../config/locales.mjs';
@@ -23,18 +24,15 @@ const cur = LOCALES.find((l) => l.code === loc) ?? LOCALES[0];
 <header class="nav" data-parity="header">
   <div class="wrap nav__in">
     <a class="logo" href={lurl(ROUTES.home, loc)}><img src={url('/assets/brand/ver2-logo-dynamics365.png')} alt={t('nav.home')} width="165" height="50"></a>
-    <ul class="nav__links">
-      <li class="dd"><a href={lurl(ROUTES.solution(sols[0].id as SolutionSlug), loc)}>{t('nav.solutions')}</a><button class="chev" id="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu" aria-label={t('nav.solutions_menu')} set:html={chev} />
-        <div class="dd__menu" id="dd-menu">
-          {sols.map((s) => (
-            <a class="dd__item" href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)}><span class={s.data.art === 'cop' ? 'pm-box pm-box--cop' : 'pm-box'} style={`--c:${s.data.art === 'cop' ? '' : s.data.color}`}><img src={url(s.data.icon)} alt={s.data.name} width="24" height="24"></span><b translate="no">{s.data.name}</b></a>
-          ))}
-        </div>
-      </li>
-      {HAS_CASES && <li><a href={lurl(ROUTES.customers, loc)}>{t('nav.customers')}</a></li>}
-      {/* Blog · YouTube — 바깥 채널이라 새 창, 새 창 표시를 붙인다 (BD-053) */}
-      <li><a href={LINKS.blog} target="_blank" rel="noopener">{t('nav.blog')} <NewWindow /></a></li>
-      <li><a href={LINKS.youtube} target="_blank" rel="noopener">{t('nav.youtube')} <NewWindow /></a></li>
+    {/* 솔루션 여섯 개를 이름 그대로 탑바에 — 보고 있는 솔루션은 그 색 밑줄 (BD-130, 시안 solution-menu-2an.html A안).
+        Blog · YouTube 는 푸터와 휴대폰 메뉴에 남기고 탑바에서는 뺀다 */}
+    <ul class="nav__links nav__links--sols" aria-label={t('nav.solutions_menu')}>
+      {sols.map((s) => {
+        const href = ROUTES.solution(s.id as SolutionSlug);
+        return <li><a href={lurl(href, loc)} style={s.data.art === 'cop' ? undefined : `--c:${s.data.color}`} aria-current={page === href ? 'page' : undefined} translate="no" title={s.data.navName ? s.data.name : undefined}>{s.data.navName ?? s.data.name}</a></li>;
+      })}
+      {HAS_CASES && <li class="nav__sep" aria-hidden="true"></li>}
+      {HAS_CASES && <li><a href={lurl(ROUTES.customers, loc)} aria-current={page.startsWith(ROUTES.customers) ? 'page' : undefined}>{t('nav.customers')}</a></li>}
     </ul>
     <div class="nav__end">
       {/* 다크 · 라이트 — 한 번 다크로 바뀐 뒤에야 나타난다(scripts/ambient-dark.ts 가 hidden 을 푼다). 누를 때마다 서서히 바뀐다 (D-034) */}
@@ -56,11 +54,16 @@ const cur = LOCALES.find((l) => l.code === loc) ?? LOCALES[0];
   </div>
   <div class="mnav" id="mnav" hidden>
     <div class="wrap">
-      {/* 솔루션은 접어 두고 「솔루션」을 눌러 펼친다 — 스크립트 없이 도는 <details> (BD-025) */}
-      <details class="mnav__sec">
-        <summary class="mnav__sum"><Fragment set:html={chev} />{t('nav.solutions')}</summary>
-        <ul>{sols.map((s) => <li><a href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)}><img class="pi" src={url(s.data.icon)} alt={s.data.name} width="24" height="24">{s.data.name}</a></li>)}</ul>
-      </details>
+      <div class="mnav__sols">
+        <b class="mnav__solhead">{t('nav.solutions')}</b>
+        <ul class="mtiles">
+          {sols.map((s) => (
+            <li><a class:list={['mtile', { 'mtile--cop': s.data.art === 'cop' }]} style={s.data.art === 'cop' ? undefined : `--c:${s.data.color}`} href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)}>
+              <img src={url(s.data.icon)} alt="" width="28" height="28"><b translate="no">{s.data.name}</b><small>{tx(s.data.short, loc)}</small>
+            </a></li>
+          ))}
+        </ul>
+      </div>
       <ul>
         {HAS_CASES && <li><a href={lurl(ROUTES.customers, loc)}>{t('nav.customers')}</a></li>}
         <li><a href={LINKS.blog} target="_blank" rel="noopener">{t('nav.blog')} <NewWindow /></a></li>

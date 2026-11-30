@@ -1,6 +1,7 @@
 {
   "order": 4,
   "name": "Power BI · Fabric",
+  "navName": "Power BI",
   "icon": "/assets/ms/power-bi.svg",
   "color": "var(--s4)",
   "short": {

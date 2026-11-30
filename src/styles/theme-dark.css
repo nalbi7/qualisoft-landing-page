@@ -41,7 +41,7 @@ html[data-theme="dark"] .btn-secondary:hover{background:var(--surface); color:va
 
 /* 떠 있는 면 — 흰 유리를 어두운 유리로 */
 html[data-theme="dark"] .nav{background:rgba(10,10,10,.9)}
-html[data-theme="dark"] :is(.dd__menu, .lang__menu, .support__panel){background:rgba(24,24,24,.86); border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] :is(.lang__menu, .support__panel){background:rgba(24,24,24,.86); border-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .cookie{background:rgba(20,20,20,.94)}
 html[data-theme="dark"] .icon-btn:hover{background:var(--tint-2)}
 html[data-theme="dark"] .support__btn, html[data-theme="dark"] .dock{box-shadow:0 0 0 1px var(--line-dark), var(--e3)}

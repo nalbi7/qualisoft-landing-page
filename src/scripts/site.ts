@@ -54,8 +54,19 @@ function toggler(btn: HTMLElement | null, panel: HTMLElement | null, useHidden: 
     wrap.addEventListener('focusout', (e) => { if (isOpen() && !wrap.contains(e.relatedTarget as Node)) set(false); });
   }
 }
-toggler($('#dd-btn'), $('#dd-menu'), false, 'menu');
 toggler($('#support-btn'), $('#support-panel'), true, 'dialog');
+// 탑바 솔루션 메뉴가 한 줄에 안 들어가면 ☰ 메뉴로 넘긴다 (BD-130) — 언어 · 글꼴 · 테마 버튼 유무에 따라 필요한 폭이 달라
+// CSS 폭 기준(1199px)만으로는 모자란다. 잴 때마다 .nav--tight 를 떼고 재므로 다시 넓어지면 메뉴가 돌아온다
+const navBar = $('.nav'), navIn = $('.nav__in');
+if (navBar && navIn) {
+  const fit = () => { navBar.classList.remove('nav--tight'); if (navIn.scrollWidth > navIn.clientWidth + 1) navBar.classList.add('nav--tight'); };
+  let fitRaf = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); });
+  document.fonts?.ready.then(fit);
+  const themeBtn = $('#theme-btn');
+  if (themeBtn) new MutationObserver(fit).observe(themeBtn, { attributes: true, attributeFilter: ['hidden'] });
+  fit();
+}
 toggler($('#mnav-btn'), $('#mnav'), true, 'sheet');
 toggler($('#lang-btn'), $('#lang-menu'), false, 'menu');
 // 모바일 메뉴의 언어 — 화면 아래 바텀 시트(<dialog>)로 고른다. 바깥 터치 · 상단 그립 터치 · 아래로 스와이프 · Esc로 닫는다 (BD-026 · BD-091)
