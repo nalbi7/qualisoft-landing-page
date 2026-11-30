@@ -25,11 +25,12 @@ const cur = LOCALES.find((l) => l.code === loc) ?? LOCALES[0];
   <div class="wrap nav__in">
     <a class="logo" href={lurl(ROUTES.home, loc)}><img src={url('/assets/brand/ver2-logo-dynamics365.png')} alt={t('nav.home')} width="165" height="50"></a>
     {/* 솔루션 여섯 개를 이름 그대로 탑바에 — 보고 있는 솔루션은 그 색 밑줄 (BD-130, 시안 solution-menu-2an.html A안).
-        Blog · YouTube 는 푸터와 휴대폰 메뉴에 남기고 탑바에서는 뺀다 */}
+        Blog · YouTube 는 푸터와 휴대폰 메뉴에 남기고 탑바에서는 뺀다.
+        --ic 는 호버 때 이름 뒤에 비치는 아이콘, --icd 는 다크 테마용 크리스털 아이콘(마케팅 SNS 솔루션 게시물의 아이콘을 284px WebP 로 줄인 것, BD-132) */}
     <ul class="nav__links nav__links--sols" aria-label={t('nav.solutions_menu')}>
       {sols.map((s) => {
         const href = ROUTES.solution(s.id as SolutionSlug);
-        return <li><a href={lurl(href, loc)} style={s.data.art === 'cop' ? undefined : `--c:${s.data.color}`} aria-current={page === href ? 'page' : undefined} translate="no" title={s.data.navName ? s.data.name : undefined}>{s.data.navName ?? s.data.name}</a></li>;
+        return <li><a href={lurl(href, loc)} style={`--ic:url(${url(s.data.icon)});--icd:url(${url(`/assets/crystal/${s.id}.webp`)});${s.data.art === 'cop' ? '' : `--c:${s.data.color}`}`} aria-current={page === href ? 'page' : undefined} translate="no" title={s.data.navName ? s.data.name : undefined}>{s.data.navName ?? s.data.name}</a></li>;
       })}
       {HAS_CASES && <li class="nav__sep" aria-hidden="true"></li>}
       {HAS_CASES && <li><a href={lurl(ROUTES.customers, loc)} aria-current={page.startsWith(ROUTES.customers) ? 'page' : undefined}>{t('nav.customers')}</a></li>}

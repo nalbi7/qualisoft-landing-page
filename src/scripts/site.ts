@@ -55,6 +55,22 @@ function toggler(btn: HTMLElement | null, panel: HTMLElement | null, useHidden: 
   }
 }
 toggler($('#support-btn'), $('#support-panel'), true, 'dialog');
+// 탑바 솔루션 호버 — 「리퀴드 커서 리빌」 (BD-132). 마우스 위치를 아이콘 상자(142px, 링크 가운데에 놓임) 안 좌표로 --mx · --my 에 넣으면
+// CSS 의 두 물방울(빠른 앞 방울 · 늦은 꼬리 방울)이 그 자리로 흘러가 아이콘을 드러낸다. 나갈 때는 좌표를 그대로 두어 그 자리에서 오므라들게.
+// 마우스일 때만, 움직임 줄이기 설정이면 하지 않는다(CSS 가 물방울 없이 아이콘 전체를 보인다)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ICON_HALF = 71;
+  document.querySelectorAll<HTMLElement>('.nav__links--sols a[style*="--ic"]').forEach((a) => {
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = a.getBoundingClientRect();
+      a.style.setProperty('--mx', `${(e.clientX - r.left - r.width / 2 + ICON_HALF).toFixed(1)}px`);
+      a.style.setProperty('--my', `${(e.clientY - r.top - r.height / 2 + ICON_HALF).toFixed(1)}px`);
+    };
+    a.addEventListener('pointerenter', move);
+    a.addEventListener('pointermove', move);
+  });
+}
 // 탑바 솔루션 메뉴가 한 줄에 안 들어가면 ☰ 메뉴로 넘긴다 (BD-130) — 언어 · 글꼴 · 테마 버튼 유무에 따라 필요한 폭이 달라
 // CSS 폭 기준(1199px)만으로는 모자란다. 잴 때마다 .nav--tight 를 떼고 재므로 다시 넓어지면 메뉴가 돌아온다
 const navBar = $('.nav'), navIn = $('.nav__in');

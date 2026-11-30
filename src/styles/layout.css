@@ -50,6 +50,35 @@ a:hover .ext__b, a:focus-visible .ext__b{transform:none}
 .nav__links--sols a[aria-current]{color:var(--text); font-weight:650}
 .nav__links--sols a[aria-current]::after{content:""; position:absolute; left:8px; right:8px; bottom:calc((40px - var(--nav-h)) / 2);
   height:3px; border-radius:3px 3px 0 0; background:var(--c, var(--brand))}
+/* 호버 · 키보드 초점 때 그 솔루션 아이콘이 이름 뒤에 비친다 — 「리퀴드 커서 리빌」 (BD-132 — 시험 중, 배포 전. 2026-12-01 사용자 요청).
+   아이콘(142px, Customer Insights 링크 너비)은 이름 가운데 뒤에 고정해 두고, 마우스 둘레의 둥근 물방울 안에서만 드러난다.
+   물방울은 둘 — 앞 방울은 마우스를 빨리(0.16초), 꼬리 방울은 늦게(0.55초) 따라가 둘이 늘어났다 합쳐지며 액체처럼 흐른다.
+   위치는 site.ts 가 --mx · --my(아이콘 상자 안 좌표, px)로 넣고, 두 방울의 지연은 아래 transition 이 만든다(@property 로 길이 값을 등록해야 움직인다).
+   들어오면 방울이 0 → 32px 로 부풀고(56 → 44 → 32px, 2026-12-01 사용자 지시. 진하기 0.34 → 0.24) 나가면 그 자리에서 오므라든다. 키보드 초점은 마우스가 없으니 가운데에서 크게 연다.
+   머리글(68px)보다 큰 부분은 목록에서 세로로 자른다(clip-path, 가로는 옆 항목 쪽으로 비친다. 2026-12-01 사용자 결정) */
+@property --mx{syntax:"<length>"; inherits:true; initial-value:71px}
+@property --my{syntax:"<length>"; inherits:true; initial-value:71px}
+@property --tx{syntax:"<length>"; inherits:true; initial-value:71px}
+@property --ty{syntax:"<length>"; inherits:true; initial-value:71px}
+@property --rr{syntax:"<length>"; inherits:true; initial-value:0px}
+.nav__links--sols{align-self:stretch; clip-path:inset(0 -100vw)}
+.nav__links--sols a{isolation:isolate; --tx:var(--mx); --ty:var(--my);
+  transition:background-color .2s ease, color .2s ease, --mx .16s ease-out, --my .16s ease-out, --tx .55s var(--ease-out), --ty .55s var(--ease-out), --rr .45s var(--ease-out)}
+.nav__links--sols a:hover{--rr:32px}
+.nav__links--sols a:focus-visible{--rr:52px; --mx:71px; --my:71px}
+.nav__links--sols a[style*="--ic"]::before{content:""; position:absolute; left:50%; top:50%; z-index:-1; width:142px; height:142px;
+  background:var(--ic) center / contain no-repeat; opacity:0; pointer-events:none; transform:translate(-50%, -50%);
+  -webkit-mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 55%, transparent),
+    radial-gradient(circle calc(var(--rr) * .62) at var(--tx) var(--ty), #000 45%, transparent);
+  mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 55%, transparent),
+    radial-gradient(circle calc(var(--rr) * .62) at var(--tx) var(--ty), #000 45%, transparent);
+  transition:opacity .3s ease}
+.nav__links--sols a:hover::before, .nav__links--sols a:focus-visible::before{opacity:.24}
+/* 다크 테마 — 2026-11 마케팅 SNS 솔루션 게시물의 크리스털 아이콘으로 바꾼다(2026-12-01 사용자 지시. 원본 Quali-Marketing content/instagram, public/assets/crystal/<솔루션>.webp) */
+html[data-theme="dark"] .nav__links--sols a[style*="--icd"]::before{background-image:var(--icd)}
+/* 움직임 줄이기 — 물방울 없이 아이콘 전체가 은은하게 나타나기만 */
+@media (prefers-reduced-motion:reduce){ .nav__links--sols a::before{-webkit-mask-image:none; mask-image:none}
+  .nav__links--sols a:hover::before, .nav__links--sols a:focus-visible::before{opacity:.26} }
 .nav__sep{flex:none; width:1px; height:18px; margin:0 6px; background:var(--line-2)}
 .nav--tight .nav__links{display:none}
 .nav--tight .menu-btn{display:grid; place-items:center}

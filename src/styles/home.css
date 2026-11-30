@@ -46,6 +46,9 @@
 .hero2__vis{max-width:760px; margin:var(--sp-7) auto 0; display:grid; gap:var(--sp-4); text-align:left}
 /* v7 창과 장면 탭은 어두운 바탕용이다 — 흰 바탕에서는 그림자를 가볍게, 탭 글자를 어둡게 */
 .hero2 .journey .win{box-shadow:0 0 0 1px var(--hair), 0 40px 80px -40px rgba(20,20,43,.35)}
+/* 예시 화면 창 모서리 — 16px → 10px(× --k, 둥근 사각 지원 시 24 → 15px). 2026-12-01 사용자 「모서리 둥글기를 줄인다」 (BD-133).
+   journey.css 는 시안에서 뽑아 오는 파일이라 여기서 덮는다 */
+.hero2 .journey .win{border-radius:calc(10px * var(--k))}
 .hero2 .journey .steps button{color:var(--muted)}
 .hero2 .journey .steps button[aria-current="true"]{color:var(--text); border-color:var(--line); background:var(--surface); box-shadow:var(--e1)}
 .hero2 .journey .steps button[aria-current="true"] b{color:var(--muted)}
@@ -58,6 +61,8 @@
 .hook-more .arrow{transition:transform .2s var(--ease-out)} .hook-more:hover .arrow{transform:translateX(4px)}
 .prod2{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-8); align-items:start}
 .big{font-size:var(--text-h2); line-height:1.12; letter-spacing:-.035em; font-weight:700; margin-bottom:var(--sp-6)}
+/* 솔루션 영역 제목 — 한 줄로 두고, 칸이 좁을 때만 낱말 단위로 고르게 두 줄 (BD-131) */
+.prod2__h{text-wrap:balance; word-break:keep-all}
 .plist{list-style:none; margin:0; padding:0; box-shadow:0 -1px 0 var(--line)}
 .plist li{box-shadow:0 1px 0 var(--line)}
 .prow{width:100%; display:flex; align-items:center; gap:var(--sp-3); min-height:68px; padding:0 4px; border:0; background:none;

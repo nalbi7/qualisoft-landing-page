@@ -16,7 +16,8 @@ const href = (id: string) => lurl(ROUTES.solution(id as SolutionSlug), loc);
 <section class="sec" id="products" aria-labelledby="prod-h" data-parity="products">
   <div class="wrap prod2">
     <div>
-      <h2 id="prod-h" class="big">{t('home.products.title_a')}<br>{t('home.products.title_b')}</h2>
+      {/* 한 줄 제목 — 칸이 좁을 때만 줄이 바뀐다(text-wrap:balance). 이전에는 <br> 로 늘 두 줄 (BD-131) */}
+      <h2 id="prod-h" class="big prod2__h">{t('home.products.title')}</h2>
       <p class="lead prod2__lead">{t('home.products.lead')}</p>
       <div class="qlab-plist-wrap">
         <span class="qlab-sol-bar" aria-hidden="true"><i id="qlabSolBarFill"></i></span>
