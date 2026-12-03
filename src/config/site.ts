@@ -43,6 +43,8 @@ export const LINKS = {
   kakao: 'https://pf.kakao.com/_yyefT/chat',
   youtube: 'https://www.youtube.com/@dynamics365crm7',
   blog: 'https://blog.naver.com/dynamics365',
+  // 회사 인스타그램 @qualisoft_official (2026-11-19 개설, Quali-Marketing 기록) — 푸터 SNS 목록 맨 아래 (2026-12-03 사용자 지시, BD-137)
+  instagram: 'https://www.instagram.com/qualisoft_official/',
   // 「Dynamics 365 속성강의」 재생목록 — 첫 편(EP. 01)부터 재생목록으로 연다 (D-048 · BD-073, 사용자 지정 주소)
   lectures: 'https://www.youtube.com/watch?v=uR3Yl3p8Ewk&list=PLPFOHc0o0ZXK4x4H192u8H25yWa5IVHU1',
 } as const;

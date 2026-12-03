@@ -40,7 +40,7 @@ const org = {
   name: ORG_NAME, legalName: t('common.legal_name'), url: new URL(lurl('/', loc), Astro.site).href,
   logo: new URL(url('/assets/brand/ver1-logo.png'), Astro.site).href,
   telephone: COMPANY.telIntl,
-  sameAs: [LINKS.youtube, LINKS.blog, LINKS.kakao.replace(/\/chat$/, '')],
+  sameAs: [LINKS.youtube, LINKS.blog, LINKS.kakao.replace(/\/chat$/, ''), LINKS.instagram],
   knowsAbout: solNames,
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: COMPANY.addressParts.region, addressLocality: COMPANY.addressParts.locality, streetAddress: COMPANY.addressParts.street },
 };
