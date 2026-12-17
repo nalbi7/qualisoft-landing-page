@@ -101,3 +101,20 @@ if (solutionSide && solutionBar) {
   addEventListener('resize', queue);
   update();
 }
+
+// 크게 보기 (D-123) — 핵심 기능 그림을 누르면 화면 가득 창(<dialog>)으로. 창 바깥 · 그림 · ✕ · Esc 로 닫고, 닫으면 누른 그림으로 초점을 돌려준다
+const zoom = document.querySelector<HTMLDialogElement>('#shot-zoom');
+const zoomImg = zoom?.querySelector<HTMLImageElement>('.zoom__img');
+if (zoom && zoomImg) {
+  let from: HTMLElement | null = null;
+  document.querySelectorAll<HTMLButtonElement>('.shot__frame[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+    const small = b.querySelector('img');
+    zoomImg.src = b.dataset.zoom || small?.currentSrc || '';
+    zoomImg.alt = small?.alt ?? '';
+    from = b;
+    zoom.showModal();
+    document.documentElement.classList.add('zoom-open');
+  }));
+  zoom.addEventListener('click', (e) => { const el = e.target as Element; if (el === zoom || el === zoomImg || el.closest('.zoom__x')) zoom.close(); });
+  zoom.addEventListener('close', () => { document.documentElement.classList.remove('zoom-open'); from?.focus(); });
+}
