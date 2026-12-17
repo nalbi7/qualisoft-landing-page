@@ -57,7 +57,7 @@ const secs = [
   <Crumb items={[{ label: t('common.home'), href: ROUTES.home }, { label: t('customers.title'), href: ROUTES.customers }, { label: logoName(logo, loc) }]} />
   <article class="c2" data-todo={d.pending}>
     <header class="c2__hero wrap">
-      <div class="tags"><span class="tag">{tx(d.industry, loc)}</span>{sols.map((s) => <span class="tag"><img class="pi" src={url(s.data.icon)} alt={s.data.name} width="24" height="24">{s.data.name}</span>)}</div>
+      <div class="tags"><span class="tag">{t(`ind.${logo.ind}`)}</span>{sols.map((s) => <span class="tag"><img class="pi" src={url(s.data.icon)} alt={s.data.name} width="24" height="24">{s.data.name}</span>)}</div>
       <h1>{title.split('\n').map((l, i) => <Fragment>{i > 0 && <br>}{l}</Fragment>)}</h1>
       <p class="c2__sub">{tx(d.sub, loc)}</p>
       <dl class="c2__meta">

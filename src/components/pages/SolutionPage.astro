@@ -48,13 +48,14 @@ const breadcrumb = {
     <Side sol={sol} />
     <div class="sp2__main">
       <Head sol={sol} />
-      <Products sol={sol} />
+      {/* 머리 아래는 「관련 사례」(간단한 칸 두 개), 「제품 구성」은 아래 본문의 사례 자리로 — 2026-12-18 사용자 지시 (D-126) */}
+      <Cases sol={sol} />
     </div>
     <div class="sp2__content">
       <Features sol={sol} />
       <WhatWeDo sol={sol} />
       <Customers sol={sol} />
-      <Cases sol={sol} />
+      <Products sol={sol} />
       <Faq items={faq} />
     </div>
   </div>

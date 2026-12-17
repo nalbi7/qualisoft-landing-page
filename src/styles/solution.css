@@ -136,3 +136,15 @@ button.shot__frame:hover .shot__zoom, button.shot__frame:focus-visible .shot__zo
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.14), 0 1px 2px rgba(20,20,43,.2), 0 8px 18px -8px rgba(70,64,222,.6)}
 .btn.btn-bip:hover{background:#F6C463; color:#1A1408}
 .btn.btn-bip:focus-visible{outline:2px solid var(--brand); outline-offset:3px}
+
+/* 관련 사례 (D-126) — 머리 아래, 제품 구성 칸(.pcard)과 같은 회색 바탕 두 칸: 로고 + 한 줄 제목. 제목 줄 오른쪽 「더 보기 →」 = 고객 사례 목록(이 솔루션으로 거름) */
+.sp2__h2row{display:flex; align-items:baseline; justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-8)}
+.sp2__h2row .sp2__h2{margin-top:0}
+.sp2__more{flex:none; font-size:var(--text-card); font-weight:600; color:var(--brand); text-decoration:none}
+.sp2__more .arrow{display:inline-block; transition:transform .15s var(--ease-out)}
+.sp2__more:hover .arrow{transform:translateX(3px)}
+.ccard{align-content:start; gap:var(--sp-3)}
+.pcard img.ccard__logo{width:auto; height:28px; max-width:140px; margin:0; object-fit:contain; object-position:left center}
+.ccard b{font-size:15px; line-height:1.45; font-weight:600; color:var(--text); text-wrap:balance}
+/* 휴대폰에서도 사례 칸은 두 개 나란히 (제품 구성 칸은 한 줄에 하나) */
+@media (max-width:640px){ .pcards.ccards{grid-template-columns:1fr 1fr} .ccard{padding:var(--sp-4)} .pcard img.ccard__logo{height:24px; max-width:110px} .ccard b{font-size:14px} }

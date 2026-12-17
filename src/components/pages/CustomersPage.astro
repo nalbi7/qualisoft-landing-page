@@ -92,7 +92,7 @@ const hrefOf = (id: string) => {
           <Fragment>
             <div class="scard__h">
               <img class:list={['scard__logo', { 'on-dark': r.logo.onDark }]} src={logoSrc(r.logo)} width={r.logo.w} height={r.logo.h} alt={logoName(r.logo, loc)} loading="lazy">
-              <div><h2 class="scard__t">{r.name}</h2><span class="scard__tags"><span class="tag">{r.industry}</span>{r.href && <span class="tag tag--story">{t('customers.case.badge')}</span>}</span></div>
+              <div><h2 class="scard__t">{r.name}</h2><span class="scard__tags"><span class="tag">{t(`ind.${r.logo.ind}`)}</span>{r.href && <span class="tag tag--story">{t('customers.case.badge')}</span>}</span></div>
             </div>
             <p class="scard__p">{r.product}{r.period && ` · ${r.period}`}</p>
             {r.scope.length > 0 && <ul class="scard__l">{r.scope.slice(0, SHOW).map((x) => <li>{x}</li>)}{more > 0 && <li class="scard__more">{t('customers.scope.more').replace('{n}', String(more))}</li>}</ul>}
