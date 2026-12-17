@@ -299,6 +299,10 @@ body.has-cookie .dock{bottom:110px}
    위: 솔루션 버튼 줄(고른 것 아래 진행 막대가 BEAT 동안 찬다) + 정지 버튼. 아래: 판 다섯 장을 한 칸에 겹쳐 두고 고른 판만 보인다 —
    높이가 가장 긴 판에 맞아 넘어갈 때 아래 내용이 들썩이지 않는다. 칸 = 그림(16:10, 왼쪽 위 기준) · 번호 · 이름 · 설명 · 출처 */
 .hero2 .hook__name{white-space:normal; text-wrap:balance}
+/* 휴대폰에서 긴 솔루션 이름(Project Operations)이 화면 밖으로 나가지 않게 (D-116) — 이름 상자를 칸 폭 안에 묶어 줄바꿈하고,
+   좁은 화면은 글자를 화면 폭에 맞춰 조금 줄인다(390px 에서 약 37px) */
+.hero2 .hook__name .swap{max-width:100%}
+@media (max-width:560px){ .hero2 .hook__name{font-size:clamp(30px, 9.5vw, 44px)} }
 .hfeat{--sc:var(--s1); margin:var(--sp-8) auto 0; text-align:left}
 .hfeat__bar{display:flex; align-items:flex-end; gap:var(--sp-3); margin-bottom:var(--sp-4); box-shadow:inset 0 -1px 0 var(--hair)}
 .hfeat__tabs{display:flex; gap:var(--sp-1); overflow-x:auto; scrollbar-width:none; flex:1; min-width:0}
@@ -368,7 +372,8 @@ body.has-cookie .dock{bottom:110px}
   transform:translateY(calc((var(--o) - 1.5) * (var(--o) - 1.5) * -1px)) rotate(calc((var(--o) - 1.5) * -6deg));
   filter:drop-shadow(0 1px 2px rgba(20,20,43,.16)); transition:margin .25s var(--ease-out), transform .25s var(--ease-out), opacity .25s ease}
 .office__ics img:first-child{margin-left:0}
-.office:hover .office__ics img{margin-left:2px; transform:none; opacity:1}
+/* 펼침은 마우스가 있는 기기에서만 — 휴대폰은 누르면 :hover 가 걸려 상자가 넓어지며 잘렸다(D-117) */
+@media (hover:hover) and (pointer:fine){ .office:hover .office__ics img{margin-left:2px; transform:none; opacity:1} }
 .intro .office__ics img{animation:office-pop .5s var(--ease-out) backwards; animation-delay:calc(.45s + var(--o) * .07s)}
 @keyframes office-pop{from{opacity:0; translate:0 -6px; scale:.7}}
 /* 휴대폰 폭에서는 표어가 두 줄이 되고 아이콘은 첫 줄 아래(두 줄 사이)에 들어가므로, 마지막 줄에서 버튼까지는 원래 여백(32px) 그대로 */
@@ -377,7 +382,8 @@ body.has-cookie .dock{bottom:110px}
    표어 첫 줄에 오므로, 표어 위에 아이콘 자리(24px)를 두고 표어를 12px 끌어올려 훅 → 아이콘 12px · 훅 → 글자 36px. 부채꼴은 위로 볼록 */
 @media (max-width:560px){
   .office{display:inline-block; position:relative}
-  .office__ics{position:absolute; left:50%; bottom:calc(100% + 2px); margin:0; transform:translateX(-50%)}
+  /* width:max-content — 절대 위치 상자는 낱말 폭의 반만 받아 좁아지고, iPhone(WebKit)에서는 그 밖의 아이콘이 잘렸다(D-116) */
+  .office__ics{position:absolute; left:50%; bottom:calc(100% + 2px); width:max-content; margin:0; transform:translateX(-50%)}
   .hero2 .hero__h{padding-top:24px}
   .office__ics img{transform:translateY(calc((var(--o) - 1.5) * (var(--o) - 1.5) * 1px)) rotate(calc((var(--o) - 1.5) * 6deg))}
   .hero2 .hero__h{margin-top:calc(-1 * var(--sp-3))}
