@@ -250,7 +250,7 @@ body.has-cookie .dock{bottom:110px}
 .sec-head--stack .prod2__lead{margin:0; max-width:40em; color:var(--muted); font-size:var(--text-lead, 17px); line-height:1.6}
 .solgrid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--sp-4)}
 .solcard{position:relative; display:flex; flex-direction:column; gap:var(--sp-2); padding:var(--sp-6) var(--sp-5) var(--sp-5); overflow:hidden;
-  border-radius:16px; background:var(--surface); box-shadow:0 0 0 1px var(--hair), var(--e1);
+  border-radius:0 0 16px 16px; background:var(--surface);   /* 위쪽 모서리는 각지게 — 색 띠(::before)가 곧게 (D-121) */ box-shadow:0 0 0 1px var(--hair), var(--e1);
   transition:box-shadow .15s var(--ease-out), translate .18s var(--ease-out), scale .12s ease}
 .solcard:hover{translate:0 -3px}
 .solcard:active{translate:0 -1px; scale:.99}
@@ -261,7 +261,7 @@ body.has-cookie .dock{bottom:110px}
 .solcard__n{font-size:21px; line-height:1.3; letter-spacing:-.02em}
 .solcard__l{font-size:var(--text-card); line-height:1.55; color:var(--text)}
 .solcard__p{font-size:13px; line-height:1.5; color:var(--muted)}
-.solcard__a{margin-top:auto; padding-top:var(--sp-3); font-size:var(--text-card); font-weight:600; color:var(--brand); text-decoration:none}
+.solcard__a{ font-size:var(--text-card); font-weight:600; color:var(--brand); text-decoration:none}
 .solcard__a::after{content:""; position:absolute; inset:0; border-radius:inherit}   /* 카드 전체가 링크 */
 .solcard__a .arrow{display:inline-block; transition:transform .15s var(--ease-out)}
 .solcard:hover .solcard__a .arrow, .solcard__a:focus-visible .arrow{transform:translateX(3px)}
@@ -276,7 +276,7 @@ body.has-cookie .dock{bottom:110px}
   .solcard__ic{width:32px; height:32px; margin:0 0 2px}
   .solcard__n{font-size:16px}
   .solcard__l{font-size:13.5px; line-height:1.45; color:var(--muted)}
-  .solcard__a{padding-top:var(--sp-1); font-size:0}
+  .solcard__foot{padding-top:var(--sp-1)} .solcard__a{font-size:0}
   .solcard__a .arrow{font-size:16px}
 }
 
@@ -396,7 +396,9 @@ body.has-cookie .dock{bottom:110px}
 .hfeat__panel .hook-acts .hook-more{margin-left:0}
 .hfeat__panel .hook-more--bi{color:var(--text)}   /* Power BI 노랑은 흰 바탕 글자 대비가 모자라 본문색 */
 .hfeat__panel .hook-more--bi .ext{margin-left:2px}
-.solcard__pill{position:relative; z-index:1; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:32px; margin-top:var(--sp-1); padding:5px 14px; border-radius:999px;
+/* 아래 줄 — 왼쪽 「살펴보기」, 오른쪽 끝 알약 (D-120). 카드 전체 링크(::after)는 .solcard 기준 그대로 */
+.solcard__foot{margin-top:auto; padding-top:var(--sp-3); display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2)}
+.solcard__pill{position:relative; z-index:1; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:5px 14px; border-radius:999px;
   font-size:13px; font-weight:600; color:var(--text); text-decoration:none; background:color-mix(in srgb, var(--c) 14%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
   transition:background .15s ease}
 .solcard__pill:hover{background:color-mix(in srgb, var(--c) 26%, transparent)}

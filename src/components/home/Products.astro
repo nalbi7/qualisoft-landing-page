@@ -31,8 +31,10 @@ const parts = (s: (typeof sols)[number]) => {
           <b class="solcard__n" translate="no">{s.data.name}</b>
           <span class="solcard__l">{tx(s.data.short, loc)}</span>
           {parts(s).length > 0 && <span class="solcard__p" translate="no">{parts(s).join(' · ')}</span>}
-          {s.id === BI_PORTAL_SLUG && <a class="solcard__pill" href={biPortal(loc, '#exhibit')} target="_blank" rel="noopener">{t('bi.demo_short')} <NewWindow /></a>}
-          <a class="solcard__a" href={href(s.id)} aria-label={`${s.data.name} — ${t('home.products.panel_link')}`}>{t('home.products.more')} <span class="arrow" aria-hidden="true">→</span></a>
+          <div class="solcard__foot">
+            <a class="solcard__a" href={href(s.id)} aria-label={`${s.data.name} — ${t('home.products.panel_link')}`}>{t('home.products.more')} <span class="arrow" aria-hidden="true">→</span></a>
+            {s.id === BI_PORTAL_SLUG && <a class="solcard__pill" href={biPortal(loc, '#exhibit')} target="_blank" rel="noopener">{t('bi.demo_short')} <NewWindow /></a>}
+          </div>
         </li>
       ))}
     </ul>
