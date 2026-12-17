@@ -79,6 +79,28 @@ html[data-theme="dark"] .nav__links--sols a[style*="--icd"]::before{background-i
 /* 움직임 줄이기 — 물방울 없이 아이콘 전체가 은은하게 나타나기만 */
 @media (prefers-reduced-motion:reduce){ .nav__links--sols a::before{-webkit-mask-image:none; mask-image:none}
   .nav__links--sols a:hover::before, .nav__links--sols a:focus-visible::before{opacity:.26} }
+/* 탑바 「솔루션 ⌄」 드롭다운 (BD-142, BD-024 를 되살림) — 세로 한 줄에 아이콘 + 이름, 유리 면. components.css 의 .dd__menu(두 칸 620px)를 덮는다.
+   누르면 열리고(site.ts), 마우스가 있는 화면은 올리기만 해도 열린다. 메뉴와 버튼 사이 10px 틈은 ::before 다리로 이어 마우스가 지나가도 닫히지 않게 */
+.dd__btn{gap:4px}
+.dd__btn svg{transition:transform .2s var(--ease-out)}
+.dd__btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd[data-cur] > .dd__btn{color:var(--text); font-weight:650}
+.dd[data-cur] > .dd__btn::after{content:""; position:absolute; left:14px; right:14px; bottom:calc((40px - var(--nav-h)) / 2); height:3px; border-radius:3px 3px 0 0; background:var(--c, var(--brand))}
+.dd__btn{position:relative}
+.dd__menu{width:max-content; min-width:270px; grid-template-columns:1fr; gap:0; padding:8px; border-radius:12px;
+  background:rgba(255,255,255,.9); border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 28px rgba(20,20,43,.14), 0 0 0 1px var(--hair)}
+.dd__menu::before{content:""; position:absolute; left:0; right:0; top:-12px; height:12px}
+.dd__item{padding:8px 14px 8px 8px; border-radius:8px; transition:background-color .15s ease}
+.dd__item:hover, .dd__item:focus-visible{background:var(--tint)}
+.dd__item:active{transform:scale(.98)}
+.dd__item b{font-weight:600}
+.dd__item[aria-current] b{color:var(--brand)}
+.dd__item .pm-box{width:34px; height:34px}
+@media (hover:hover){
+  .dd:hover > .dd__menu{opacity:1; visibility:visible; transform:none; transition:opacity .15s ease, transform .2s var(--ease-out), visibility 0s}
+  .dd:hover > .dd__btn svg{transform:rotate(180deg)}
+}
 .nav__sep{flex:none; width:1px; height:18px; margin:0 6px; background:var(--line-2)}
 .nav--tight .nav__links{display:none}
 .nav--tight .menu-btn{display:grid; place-items:center}

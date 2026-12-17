@@ -32,6 +32,7 @@
     "ja": "スイス本社の Dynamics 365 を\nアジア・中東の各国で運用",
     "zh-hans": "瑞士总部的 Dynamics 365，\n在亚太与 IMEA 多国运营"
   },
+  "brief": {"ko": "스위스 본사 CRM을 아시아·중동에서", "en": "One Swiss HQ CRM across Asia and IMEA", "ja": "スイス本社の CRM をアジア・中東で", "zh-hans": "瑞士总部 CRM 覆盖亚洲与中东"},
   "sub": {
     "ko": "EMS의 APAC-IMEA 지역 CRM 운영 파트너로 영업 · 마케팅 자동화 · 보고를 지원했습니다",
     "en": "As EMS’s CRM agency for APAC-IMEA, we supported sales, marketing automation and reporting",

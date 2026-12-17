@@ -1,116 +1,95 @@
 // 홈 동작 — 시안 home-2an.html 의 LOOP_JS · 제품 판 · 떠 있는 막대를 옮겼다 (BD-001).
-// 예시 화면 박자는 v7과 같다: 한 장면 5초, 끝나기 1.5초 전에 커서가 이 장면의 다음 동작으로 가서 누르고 다음 장면으로 넘어간다.
 // 움직임 줄이기 설정이면 자동 재생하지 않고 바뀌는 효과도 없다 (13-accessibility-spec §5)
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
+const reduce = matchMedia(STILL_QUERY).matches;
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
-// ── 예시 화면 + 훅 ──
+// ── 히어로 — 솔루션 핵심 기능 넘기기 + 훅 (D-105) ──
+// 솔루션 다섯 개를 BEAT 마다 다음으로 넘기고, 훅(이름 · 아이콘 · 한 줄)도 함께 바꾼다.
+// 솔루션 버튼을 누르면 그 솔루션으로 가고, 고른 버튼을 한 번 더 누르면 그 솔루션 상세로 간다 (BD-142).
+// 마우스 · 초점이 영역 안에 있으면 잠시 멈추고, 나가면 고른 솔루션부터 다시 넘긴다. 정지 · 재생 버튼 (WCAG 2.2.2)
+// 넘어갈 때 지금 칸들은 옆으로 빠지고 다음 칸들이 반대쪽에서 차례로 들어온다(home.css .hfeat__card, 방향은 --dir)
 (() => {
-  const jr = byId('loop');
-  const win = jr?.querySelector<HTMLElement>('.win');
-  const stage = jr?.querySelector<HTMLElement>('.stage');
-  const cursor = jr?.querySelector<HTMLElement>('.cursor');
-  const btn = byId<HTMLButtonElement>('loop-btn');
-  if (!jr || !win || !stage || !cursor || !btn) return;
-  const scrs = [...jr.querySelectorAll<HTMLElement>('.scr')];
-  const tabs = [...jr.querySelectorAll<HTMLButtonElement>('[data-go]')];
-  const ind = jr.querySelector<HTMLElement>('.steps__ind');
-  const winApp = byId('win-app'), winIc = byId<HTMLImageElement>('win-ic'), more = byId<HTMLAnchorElement>('hook-more');
+  const box = byId('hfeat');
+  const btn = byId<HTMLButtonElement>('hfeat-btn');
+  if (!box || !btn) return;
+  const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-go]')];
+  const panels = [...box.querySelectorAll<HTMLElement>('.hfeat__panel')];
   const hk = byId('hook'), hkName = byId('hook-name'), hkLine = byId('hook-line'), hkIc = byId<HTMLImageElement>('hook-ic');
-  const BEAT = 5000;
-  let i = 0, playing = !reduce, hold = false, timers: number[] = [];
+  const BEAT = 7000;
+  let i = 0, playing = !reduce, hold = false, timer = 0;
 
-  const paintHook = (k: number) => {
-    const d = tabs[k].dataset;
+  const paintHook = () => {
+    const d = tabs[i].dataset;
     if (!hk || !hkName || !hkLine || !hkIc) return;
     hkName.textContent = d.name ?? ''; hkLine.textContent = d.line ?? ''; hkIc.src = d.icon ?? '';
     hk.style.setProperty('--hc', d.color ?? '');
   };
   // 이름 · 아이콘 · 한 줄이 흐려지며 올라가 사라지고 아래에서 들어온다
   const swapHook = () => {
-    if (!hk) return;
-    if (reduce) { paintHook(i); return; }
+    if (!hk || reduce) { paintHook(); return; }
     hk.classList.add('out');
-    setTimeout(() => { paintHook(i); hk.classList.remove('out'); hk.classList.add('enter'); void hk.offsetWidth; hk.classList.remove('enter'); }, 230);
+    setTimeout(() => { paintHook(); hk.classList.remove('out'); hk.classList.add('enter'); void hk.offsetWidth; hk.classList.remove('enter'); }, 230);
   };
-  // 이름은 늘 한 줄 — 다섯 이름 중 가장 긴 것이 칸에 들어가는 크기로 맞추고, 훅 높이는 가장 긴 상태에 고정한다
+  // 훅 높이는 다섯 상태 중 가장 긴 것에 고정 — 넘어갈 때 아래 내용이 들썩이지 않게
   const fitHook = () => {
     if (!hk || !hkName || !hkLine) return;
-    const nm = hk.querySelector<HTMLElement>('.hook__name');
-    if (!nm) return;
-    nm.style.fontSize = ''; hk.style.minHeight = '';
-    const fs = parseFloat(getComputedStyle(nm).fontSize), W = hk.clientWidth;
+    hk.style.minHeight = '';
     const keep = [hkName.textContent, hkLine.textContent];
-    let w = 0, h = 0;
-    tabs.forEach((t) => { hkName.textContent = t.dataset.name ?? ''; w = Math.max(w, hkName.offsetWidth + fs * 1.02); });
-    if (w > W) nm.style.fontSize = `${(fs * W) / w}px`;
+    let h = 0;
     tabs.forEach((t) => { hkName.textContent = t.dataset.name ?? ''; hkLine.textContent = t.dataset.line ?? ''; h = Math.max(h, hk.offsetHeight); });
     [hkName.textContent, hkLine.textContent] = keep;
     hk.style.minHeight = `${h}px`;
   };
-  // 창 높이는 다섯 장면 중 가장 긴 것에 맞춰 고정 — 장면이 바뀌어도 히어로 크기가 변하지 않는다
-  const fitStage = () => { stage.style.height = `${Math.max(230, ...scrs.map((x) => x.offsetHeight))}px`; };
-  const moveInd = (from: number) => {
-    if (!ind || !ind.offsetParent) return;
-    const b = tabs[i], W = (b.parentElement as HTMLElement).clientWidth;
-    ind.style.transitionDuration = i >= from ? '.55s, .3s, .4s' : '.3s, .55s, .4s';
-    ind.style.left = `${b.offsetLeft}px`; ind.style.right = `${W - b.offsetLeft - b.offsetWidth}px`;
-    // 선 색은 고른 솔루션의 색 — v7 의 연두색은 어두운 바탕용이라 흰 히어로에서 보이지 않는다 (BD-008)
-    ind.style.backgroundColor = b.style.getPropertyValue('--sc');
-  };
-  const cursorAt = (x: number, y: number) => { cursor.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; };
-  const park = () => cursorAt(win.clientWidth - 52, win.clientHeight - 44);
   const show = (n: number, animate = true) => {
     const from = i;
-    i = (n + scrs.length) % scrs.length;
-    stage.dataset.s = String(i);
-    scrs.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.remove('acted'); });
+    i = (n + tabs.length) % tabs.length;
+    if (animate && from !== i) {
+      // 앞으로(다음 솔루션 · 처음으로 돌아갈 때 포함)는 왼쪽으로 빠지고, 앞 솔루션을 고르면 오른쪽으로
+      box.style.setProperty('--dir', i > from || (from === tabs.length - 1 && i === 0) ? '1' : '-1');
+      const old = panels[from];
+      old.setAttribute('data-out', '');
+      setTimeout(() => { if (!old.hasAttribute('data-on')) old.removeAttribute('data-out'); }, 520);
+    }
+    panels[i].removeAttribute('data-out');   // 빠지던 판으로 곧바로 돌아오면 「빠지는 중」을 지운다
+    panels.forEach((p, k) => p.querySelectorAll<HTMLElement>('a').forEach((a) => (k === (n + tabs.length) % tabs.length ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'))));
     tabs.forEach((t, k) => (k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    if (winApp) winApp.textContent = scrs[i].dataset.app ?? '';
-    if (winIc) winIc.src = scrs[i].dataset.icon ?? '';
-    jr.style.setProperty('--cur', tabs[i].dataset.color ?? '');
-    if (more) { more.href = tabs[i].dataset.href ?? more.href; more.setAttribute('aria-label', `${tabs[i].dataset.name} — ${more.textContent?.replace('→', '').trim()}`); }
-    if (animate) swapHook(); else paintHook(i);
-    moveInd(from);
+    // 휴대폰에서는 버튼 줄이 옆으로 넘친다 — 고른 버튼이 보이게 줄만 옆으로 민다(화면은 위아래로 움직이지 않는다)
+    const row = tabs[i].parentElement;
+    if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+    panels.forEach((p, k) => p.toggleAttribute('data-on', k === i));
+    box.style.setProperty('--sc', tabs[i].dataset.color ?? '');
+    if (animate) swapHook(); else paintHook();
   };
-  const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
-  const clear = () => {
-    timers.forEach(clearTimeout); timers = [];
-    cursor.classList.remove('click');
-    jr.querySelectorAll('.pressed').forEach((p) => p.classList.remove('pressed'));
-  };
-  const beat = () => {
-    clear();
+  // 진행 막대(고른 버튼 아래)는 CSS 애니메이션 — 다시 그리려고 클래스를 뗐다 붙인다
+  const restartBar = () => { box.classList.remove('run'); void box.offsetWidth; if (playing && !hold) box.classList.add('run'); };
+  const tick = () => {
+    clearTimeout(timer);
+    restartBar();
     if (!playing || hold) return;
-    const target = scrs[i].querySelector<HTMLElement>('[data-click]');
-    later(() => {
-      if (!target) return;
-      const w = win.getBoundingClientRect(), r = target.getBoundingClientRect();
-      cursorAt(r.left - w.left + r.width * 0.62, r.top - w.top + r.height * 0.58);
-    }, BEAT - 1500);
-    later(() => { cursor.classList.add('click'); target?.classList.add('pressed'); scrs[i].classList.add('acted'); }, BEAT - 650);
-    later(() => { cursor.classList.remove('click'); target?.classList.remove('pressed'); }, BEAT - 400);
-    later(() => { show(i + 1); beat(); }, BEAT);
+    timer = window.setTimeout(() => { show(i + 1); tick(); }, BEAT);
   };
-  // 5초 넘게 스스로 움직이는 내용이라 정지 버튼이 필수다 (13-accessibility-spec §5)
   const setPlay = (p: boolean) => {
     playing = p;
+    box.classList.toggle('paused', !p);
     btn.setAttribute('aria-label', (p ? btn.dataset.labelPause : btn.dataset.labelPlay) ?? '');
-    btn.textContent = p ? '❚❚' : '▶';
-    if (!p) park();
-    beat();
+    btn.innerHTML = `<span aria-hidden="true">${p ? '❚❚' : '▶'}</span>`;
+    tick();
   };
-  tabs.forEach((t) => t.addEventListener('click', () => { setPlay(false); show(Number(t.dataset.go)); park(); }));
-  // 재생을 누르면 곧바로 — 마우스 · 초점이 영역 안에 남아 있어도 「잠시 멈춤(hold)」을 풀고 시작한다 (BD-050)
+  box.style.setProperty('--beat', `${BEAT}ms`);
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    const n = Number(t.dataset.go);
+    if (n === i && t.dataset.href) { location.href = t.dataset.href; return; }
+    show(n); tick();
+  }));
   btn.addEventListener('click', () => { if (!playing) hold = false; setPlay(!playing); });
-  jr.addEventListener('mouseenter', () => { hold = true; clear(); park(); });
-  jr.addEventListener('mouseleave', () => { hold = false; beat(); });
-  jr.addEventListener('focusin', () => { hold = true; clear(); });
-  jr.addEventListener('focusout', () => { hold = false; beat(); });
-  const fit = () => { fitStage(); fitHook(); moveInd(i); };
-  show(0, false); fit(); park();
-  addEventListener('resize', () => { fit(); if (!playing || hold) park(); });
-  document.fonts?.ready.then(fit);
+  box.addEventListener('mouseenter', () => { hold = true; tick(); });
+  box.addEventListener('mouseleave', () => { hold = false; tick(); });
+  box.addEventListener('focusin', () => { hold = true; tick(); });
+  box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget as Node)) { hold = false; tick(); } });
+  show(0, false); fitHook();
+  addEventListener('resize', fitHook);
+  document.fonts?.ready.then(fitHook);
   setPlay(playing);
 })();
 

@@ -11,15 +11,13 @@ import ClosingBand from '../ClosingBand.astro';
 import Faq from '../Faq.astro';
 import { homeFaq, faqJsonLd } from '../../config/faq';
 import Dock from '../home/Dock.astro';
-import '../../styles/journey-base.css';
-import '../../styles/journey.css';
 import '../../styles/home.css';
-import '../../styles/solutions-v7.css';
 import { useT } from '../../i18n';
 import { LOCALES } from '../../config/locales.mjs';
 import { siteNameFor } from '../../config/site';
 import { lurl, url } from '../../config/routes';
 import NEWS from '../../config/news.json';
+import { STILL_QUERY } from '../../config/motion.mjs';
 const loc = Astro.currentLocale;
 const t = useT(loc);
 const L = LOCALES.find((l) => l.code === loc) ?? LOCALES[0];
@@ -41,8 +39,8 @@ const videos = NEWS.filter((n) => n.source === 'youtube').map((n) => {
 });
 ---
 <Base title={t('home.meta.title')} description={loc === 'ko' ? '데모신청,컨설팅 문의, Dynamics365는 영업, 고객 서비스 및 마케팅 등 전 직무에 사용 가능하며, 기업 내 임직원들이 영업 활동, 계약성사, 사후 서비스에 이르는 모든 단계에서 고객을 총체적으로 관리할 수 있도록 합니다.' : t('home.meta.description')} isHome ogImage="/assets/og/legacy-home.png" ogImageAlt="Dynamics 365" jsonld={[website, faqJsonLd(faq), ...videos]}>
-  <!-- 첫 방문 등장 효과 — 그리기 전에 붙여야 깜빡이지 않아 head 에 둔다. 세션마다 한 번, 움직임 줄이기면 없음 (D-020 ④ · M-10) -->
-  <script slot="head" is:inline>try{if(!sessionStorage.getItem('hero-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('hero-intro','1')}}catch(e){}</script>
+  <!-- 첫 방문 등장 효과 — 그리기 전에 붙여야 깜빡이지 않아 head 에 둔다. 세션마다 한 번 (D-020 ④ · M-10). 움직임 줄이기 설정은 config/motion.mjs 를 따른다 (D-102) -->
+  <script slot="head" is:inline set:html={`try{if(!sessionStorage.getItem('hero-intro')&&!matchMedia('${STILL_QUERY}').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('hero-intro','1')}}catch(e){}`}></script>
   <Hero />
   <Products />
   <Customers />
@@ -52,4 +50,5 @@ const videos = NEWS.filter((n) => n.source === 'youtube').map((n) => {
   <ClosingBand title="home.band.title" />
   <Dock />
 </Base>
-<script>import '../../scripts/home.ts'; import '../../scripts/solutions-v7.js'; import '../../scripts/how-path.ts';</script>
+<!-- 솔루션 · 진행 절차는 화면 고정 · 휠 가로채기 없이 한 화면에 모두 보인다 (D-102). 이전 스크립트 solutions-v7.js · how-path.ts 는 불러오지 않는다 -->
+<script>import '../../scripts/home.ts';</script>

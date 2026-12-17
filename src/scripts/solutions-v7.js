@@ -7,9 +7,10 @@
 //  - 사이트: 판을 누르면 가는 곳은 판 안의 진짜 링크(#pnl-link)다 — 스크립트 클릭 대신 <a href> (19-seo-spec §4)
 //  - 사이트: 판이 화면 밖이면 3D 그리기를 멈춘다
 //  - 사이트: 움직이는 3D는 데스크톱에서만, 움직임 줄이기의 정지 3D는 모바일에서도 표시한다.
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 import { buildSoftSolutionIcons } from './solution-icons-3d.js';
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = matchMedia(STILL_QUERY).matches;
 
 /* ── 3D 판 (원본 MODULE 3) ── */
 const pnl3D = {

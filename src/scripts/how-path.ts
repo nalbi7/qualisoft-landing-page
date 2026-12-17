@@ -8,6 +8,7 @@
 // BD-015: 넓은 화면(900 × 600 이상)은 홈 솔루션 영역(solutions-v7.js)과 같은 스크롤 규칙 — 영역을 화면에 고정(.how--pin)하고
 //  휠을 한 번 굴리면 한 단계, 길게 굴리면 3칸 머문 뒤 2칸마다 다음 단계. 키보드(화살표 · Page · 스페이스) · 터치(한 번 쓸면 한 단계)도 같다.
 //  첫 · 끝 단계에서 더 굴리면 고정이 풀려 다음 영역으로 간다. 길은 그 단계 자리까지 미끄러지듯 따라간다
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 const map = document.getElementById('howmap');
 const sec = document.getElementById('how');
 if (map && sec) {
@@ -22,7 +23,7 @@ if (map && sec) {
   const n = steps.length;
   const wide = matchMedia('(min-width: 900px)');
   const pinMQ = matchMedia('(min-width: 900px) and (min-height: 600px)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia(STILL_QUERY).matches;
   const D = 'M 40 175 C 210 25, 340 25, 500 120 C 660 215, 790 215, 960 65';
   const GAP = 20;
   let len = 1;

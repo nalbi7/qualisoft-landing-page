@@ -174,9 +174,10 @@ a{color:inherit}
   font-size:12.5px; font-weight:600; vertical-align:middle}
 
 /* 움직임 줄이기 — 자리 이동 · 크기 변화는 끄고(전환 · 애니메이션 끝 상태로 바로), 투명도 · 색 전환은 0.15초로 남긴다.
-   「줄이기」는 「없애기」가 아니다 — 메뉴 · 창이 깜빡이듯 나타나지 않게 (D-028, 이전: 모든 전환 .01ms) */
+   「줄이기」는 「없애기」가 아니다 — 메뉴 · 창이 깜빡이듯 나타나지 않게 (D-028, 이전: 모든 전환 .01ms)
+   <html data-motion="full">인 쪽(Power BI 쇼케이스, DS-115)은 이 규칙을 받지 않는다 — 다른 시안은 그대로 */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-property:opacity, color, background-color, border-color, box-shadow, visibility !important;
+  :root:not([data-motion="full"]), :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after{transition-property:opacity, color, background-color, border-color, box-shadow, visibility !important;
     transition-duration:.15s !important; transition-delay:0s !important;
     animation-duration:.01ms !important; animation-iteration-count:1 !important}
 }

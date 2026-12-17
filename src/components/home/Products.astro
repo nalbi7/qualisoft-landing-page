@@ -1,44 +1,38 @@
 ---
-// 홈 화면 2 — 솔루션 (D-021): Web-Transition-Lab sandbox 의 home-2an.html(2026-10-30 판) 구성을 그대로 따른다.
-//  왼쪽 — 제목 · 안내 한 줄 · 진행 막대 · 아이콘 + 이름만 있는 목록. 오른쪽 — 솔루션 판(3D 모델, 없으면 SVG 입체 그림).
-//  움직임은 solutions-v7.js: v7 스크롤 규칙(한 번 굴리면 한 솔루션) · 판 동기화 · 3D. 스크립트가 없으면 첫 솔루션 판과 그 링크만 보인다
+// 홈 화면 2 — 솔루션 (D-102, 이전 D-021). 솔루션 여섯 개를 한 화면에 카드로 모두 보인다.
+//  이전: 왼쪽 목록 + 오른쪽 판(3D) — 스크롤 · 휠을 한 번 굴릴 때마다 한 솔루션씩 바뀌어(영역 높이 약 3,000px)
+//  여섯 개를 보려면 여섯 번 굴려야 했다. 대표님 의견(2026-12-17) 「옛 랜딩은 한눈에 다 보이는데 새 사이트는 계속 조작해야 보인다」.
+//  카드 한 장 = 영역 이름 · 아이콘 · 솔루션 이름 · 한 줄 · 포함 제품. 카드 전체가 상세 링크. 움직임은 호버 때 테두리 · 화살표만(0.15초)
 import { getCollection } from 'astro:content';
-import artHtml from '../art3d.html?raw';
 import { useT, tx } from '../../i18n';
 import { url, lurl, ROUTES, type SolutionSlug } from '../../config/routes';
 const loc = Astro.currentLocale;
 const t = useT(loc);
 const sols = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
-const first = sols[0];
-const art = artHtml.replace('class="art"', 'class="art on"');
 const href = (id: string) => lurl(ROUTES.solution(id as SolutionSlug), loc);
+// 포함 제품 — 「Dynamics 365 」 머리는 카드 이름과 겹쳐 뺀다. 제품이 솔루션 이름 하나뿐이면 줄을 두지 않는다
+const parts = (s: (typeof sols)[number]) => {
+  const names = s.data.products.map((p: { name: string }) => p.name.replace(/^Dynamics 365 /, ''));
+  return names.length === 1 && s.data.name.endsWith(names[0]) ? [] : names;
+};
 ---
 <section class="sec" id="products" aria-labelledby="prod-h" data-parity="products">
-  <div class="wrap prod2">
-    <div>
-      {/* 한 줄 제목 — 칸이 좁을 때만 줄이 바뀐다(text-wrap:balance). 이전에는 <br> 로 늘 두 줄 (BD-131) */}
+  <div class="wrap">
+    <div class="sec-head sec-head--stack">
       <h2 id="prod-h" class="big prod2__h">{t('home.products.title')}</h2>
       <p class="lead prod2__lead">{t('home.products.lead')}</p>
-      <div class="qlab-plist-wrap">
-        <span class="qlab-sol-bar" aria-hidden="true"><i id="qlabSolBarFill"></i></span>
-        <ul class="plist">
-          {sols.map((s, i) => (
-            <li>
-              <button type="button" class="prow" aria-current={i === 0 ? 'true' : undefined} aria-controls="pnl" data-p={i}
-                data-name={s.data.name} data-line={tx(s.data.short, loc)} data-color={s.data.color} data-icon={url(s.data.icon)} data-href={href(s.id)}>
-                <img class="pi pi--md" src={url(s.data.icon)} alt={s.data.name} width="24" height="24"><b translate="no">{s.data.name}</b>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
-    <div class="pnl" id="pnl" style={`--pc:${first.data.color}`} data-parity="panel">
-      <div class="pnl__art" aria-hidden="true" set:html={art} />
-      <img class="pnl__ic" id="pnl-ic" src={url(first.data.icon)} alt={first.data.name} width="88" height="88">
-      <b class="pnl__n" id="pnl-n" translate="no">{first.data.name}</b><span class="pnl__l" id="pnl-l">{tx(first.data.short, loc)}</span>
-      <span class="pnl__more" aria-hidden="true">{t('home.products.more')} <span class="pnl__arrow">→</span></span>
-      <a class="pnl__link" id="pnl-link" href={href(first.id)} data-label={t('home.products.panel_link')} aria-label={`${first.data.name} — ${t('home.products.panel_link')}`}></a>
-    </div>
+    <ul class="solgrid">
+      {sols.map((s) => (
+        <li class="solcard" style={`--c:${s.data.color}`}>
+          {s.data.area && <span class="solcard__area">{tx(s.data.area, loc)}</span>}
+          <img class="solcard__ic" src={url(s.data.icon)} alt="" width="40" height="40">
+          <b class="solcard__n" translate="no">{s.data.name}</b>
+          <span class="solcard__l">{tx(s.data.short, loc)}</span>
+          {parts(s).length > 0 && <span class="solcard__p" translate="no">{parts(s).join(' · ')}</span>}
+          <a class="solcard__a" href={href(s.id)} aria-label={`${s.data.name} — ${t('home.products.panel_link')}`}>{t('home.products.more')} <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

@@ -6,6 +6,7 @@
 //  - 판이 화면에 보이고 탭이 앞에 있을 때만 움직인다. 움직임 줄이기면 멈춘 한 장
 // 켜고 끄는 것은 ambient-dark.ts — 다크로 바뀔 때 show(), 밝아질 때 hide(). 나타남 · 사라짐은 테마 전환과 함께(CSS, theme-dark.css .neon)
 
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 const P = { thickness: 2, borderSize: 70, glow: 75, speed: 4 }
 const COP = '#B69CFF'
 
@@ -122,7 +123,7 @@ const BAND_MASK =
     '-webkit-mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);-webkit-mask-clip:content-box,border-box;-webkit-mask-composite:xor;' +
     'mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);mask-clip:content-box,border-box;mask-composite:exclude;'
 
-const still = matchMedia('(prefers-reduced-motion: reduce)')
+const still = matchMedia(STILL_QUERY)
 let panel: HTMLElement | null = null
 let root: HTMLElement | null = null
 let groups: HTMLElement[] = []

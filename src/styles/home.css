@@ -242,3 +242,145 @@ body.has-cookie .dock{bottom:110px}
 .news__t{display:block}
 .news__t .ext{margin-left:.3em; color:var(--muted)}
 .news__d{word-break:keep-all; overflow-wrap:anywhere}
+
+/* 솔루션 여섯 개를 한 화면에 (D-102) — 카드 3열(넓은 화면) · 2열(1080px 아래) · 1열(560px 아래).
+   카드 위 3px 띠가 솔루션 색, 아이콘 · 이름 · 한 줄 · 포함 제품이 늘 보인다. 움직임은 호버 때 그림자 · 화살표만 0.15초 */
+.sec-head--stack{display:block}
+.sec-head--stack .big{margin-bottom:var(--sp-3)}
+.sec-head--stack .prod2__lead{margin:0; max-width:40em; color:var(--muted); font-size:var(--text-lead, 17px); line-height:1.6}
+.solgrid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--sp-4)}
+.solcard{position:relative; display:flex; flex-direction:column; gap:var(--sp-2); padding:var(--sp-6) var(--sp-5) var(--sp-5); overflow:hidden;
+  border-radius:16px; background:var(--surface); box-shadow:0 0 0 1px var(--hair), var(--e1);
+  transition:box-shadow .15s var(--ease-out), translate .18s var(--ease-out), scale .12s ease}
+.solcard:hover{translate:0 -3px}
+.solcard:active{translate:0 -1px; scale:.99}
+.solcard::before{content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--c)}
+.solcard:hover, .solcard:focus-within{box-shadow:0 0 0 1px var(--line-strong), var(--e2)}
+.solcard__area{order:-1; font-size:var(--text-tag); font-weight:600; letter-spacing:.02em; color:var(--muted)}
+.solcard__ic{width:40px; height:40px; margin:var(--sp-2) 0 var(--sp-1)}
+.solcard__n{font-size:21px; line-height:1.3; letter-spacing:-.02em}
+.solcard__l{font-size:var(--text-card); line-height:1.55; color:var(--text)}
+.solcard__p{font-size:13px; line-height:1.5; color:var(--muted)}
+.solcard__a{margin-top:auto; padding-top:var(--sp-3); font-size:var(--text-card); font-weight:600; color:var(--brand); text-decoration:none}
+.solcard__a::after{content:""; position:absolute; inset:0; border-radius:inherit}   /* 카드 전체가 링크 */
+.solcard__a .arrow{display:inline-block; transition:transform .15s var(--ease-out)}
+.solcard:hover .solcard__a .arrow, .solcard__a:focus-visible .arrow{transform:translateX(3px)}
+.solcard__a:focus-visible{outline:none}
+.solcard:has(.solcard__a:focus-visible){outline:2px solid var(--brand); outline-offset:2px}
+@media (max-width:1080px){ .solgrid{grid-template-columns:repeat(2, minmax(0, 1fr))} }
+/* 휴대폰은 2열로 줄여 여섯 개가 한두 화면에 — 영역 이름 · 포함 제품 · 「살펴보기」 글자는 빼고(카드 전체가 링크) 아이콘 · 이름 · 한 줄만 */
+@media (max-width:560px){
+  .solgrid{gap:var(--sp-3)}
+  .solcard{gap:6px; padding:var(--sp-4) var(--sp-3) var(--sp-4)}
+  .solcard__area, .solcard__p{display:none}
+  .solcard__ic{width:32px; height:32px; margin:0 0 2px}
+  .solcard__n{font-size:16px}
+  .solcard__l{font-size:13.5px; line-height:1.45; color:var(--muted)}
+  .solcard__a{padding-top:var(--sp-1); font-size:0}
+  .solcard__a .arrow{font-size:16px}
+}
+
+/* 진행 절차 — 점선 여정 · 화면 고정 없이 네 칸에 단계 이름 · 설명을 모두 보인다 (D-102, 이전 BD-013 · BD-015).
+   칸 사이 화살표로 순서를 보인다. 1080px 아래 2열, 560px 아래 1열 */
+.howmap__svg, .howmap__dot{display:none}
+#how .how{--how-gap:44px; gap:var(--how-gap)}
+#how .how li{position:relative; background:var(--bg); box-shadow:0 0 0 1px var(--hair); border-radius:16px}
+/* 칸 사이 화살표 — 칸 높이 가운데, 틈 한가운데의 작은 원 안에 (BD-142, 사용자 「화살표가 너무 위쪽에 있고 너무 붙어 있다」 — 이전에는 아이콘 높이 · 16px 틈) */
+#how .how li:not(:last-child)::after{content:"→"; position:absolute; top:50%; right:calc(-1 * var(--how-gap) / 2); z-index:1; transform:translate(50%, -50%);
+  display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--surface); box-shadow:0 0 0 1px var(--hair);
+  font-size:14px; line-height:1; color:var(--muted)}
+#how .how__d{font-size:var(--text-card); line-height:1.55}
+@media (max-width:1080px){ #how .how li:nth-child(2n)::after{display:none} #how .how{row-gap:var(--sp-4)} }
+/* 휴대폰은 한 줄에 한 단계 — 아이콘을 글 왼쪽에 두어 높이를 줄인다 */
+@media (max-width:560px){ #how .how{grid-template-columns:1fr; gap:var(--sp-3)} #how .how li{border-radius:14px} #how .how li:not(:last-child)::after{display:none}
+  #how .how li{flex-direction:row; align-items:flex-start; gap:var(--sp-4); padding:var(--sp-4)} #how .step__ic{flex:none; width:40px; height:40px} }
+
+/* 히어로 — 예시 화면 모션(v7 창) 대신 솔루션 핵심 기능 (D-104), 솔루션 다섯 개를 넘기며 차별점 세 칸씩 (D-105).
+   위: 솔루션 버튼 줄(고른 것 아래 진행 막대가 BEAT 동안 찬다) + 정지 버튼. 아래: 판 다섯 장을 한 칸에 겹쳐 두고 고른 판만 보인다 —
+   높이가 가장 긴 판에 맞아 넘어갈 때 아래 내용이 들썩이지 않는다. 칸 = 그림(16:10, 왼쪽 위 기준) · 번호 · 이름 · 설명 · 출처 */
+.hero2 .hook__name{white-space:normal; text-wrap:balance}
+.hfeat{--sc:var(--s1); margin:var(--sp-8) auto 0; text-align:left}
+.hfeat__bar{display:flex; align-items:flex-end; gap:var(--sp-3); margin-bottom:var(--sp-4); box-shadow:inset 0 -1px 0 var(--hair)}
+.hfeat__tabs{display:flex; gap:var(--sp-1); overflow-x:auto; scrollbar-width:none; flex:1; min-width:0}
+.hfeat__tab{position:relative; display:inline-flex; border-radius:8px 8px 0 0; align-items:center; gap:8px; min-height:44px; padding:0 var(--sp-3); border:0; background:none; font:inherit; font-size:15px; font-weight:600; color:var(--muted); white-space:nowrap; cursor:pointer; transition:color .15s ease}
+.hfeat__tab img{width:20px; height:20px; opacity:.55; transition:opacity .15s ease}
+.hfeat__tab:hover, .hfeat__tab[aria-current="true"]{color:var(--text)}
+.hfeat__tab:hover{background:color-mix(in srgb, var(--text) 5%, transparent)}
+.hfeat__tab:active{background:color-mix(in srgb, var(--text) 9%, transparent)}
+.hfeat__tab:hover img, .hfeat__tab[aria-current="true"] img{opacity:1}
+.hfeat__tab::after{content:""; position:absolute; left:var(--sp-3); right:var(--sp-3); bottom:0; height:3px; border-radius:3px 3px 0 0; background:var(--sc); transform:scaleX(0); transform-origin:left}
+.hfeat__tab[aria-current="true"]::after{transform:scaleX(1)}
+.hfeat.run .hfeat__tab[aria-current="true"]::after{animation:hfeat-bar var(--beat, 7s) linear}
+@keyframes hfeat-bar{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.hfeat__play{flex:none; width:44px; height:44px; border:0; border-radius:50%; background:none; color:var(--muted); font-size:12px; cursor:pointer}
+.hfeat__play:hover{color:var(--text); background:color-mix(in srgb, var(--text) 7%, transparent)}
+.hfeat__panels{display:grid}
+.hfeat{--dir:1}
+.hfeat__panel{grid-area:1/1; display:flex; flex-direction:column; gap:var(--sp-3); visibility:hidden; transition:visibility 0s linear .5s}
+.hfeat__panel[data-on]{visibility:visible; transition:visibility 0s}
+.hfeat__panel .hook-more{opacity:0; transition:opacity .3s ease}
+.hfeat__panel[data-on] .hook-more{opacity:1}
+/* 넘김 (BD-142) — 들어오는 칸은 반대쪽 56px 에서 0.06초씩 차례로 들어오고, 나가는 칸은 같은 방향으로 빠진다. 쉬는 판은 움직임 없이 대기 자리로 */
+.hfeat__card{transition:transform .5s var(--ease-out) calc(var(--k, 0) * 60ms), opacity .32s ease calc(var(--k, 0) * 60ms), box-shadow .18s ease, translate .18s ease}
+.hfeat__panel:not([data-on]) .hfeat__card{opacity:0; transform:translateX(calc(var(--dir) * 56px))}
+.hfeat__panel:not([data-on]):not([data-out]) .hfeat__card{transition:none}
+.hfeat__panel[data-out] .hfeat__card{transform:translateX(calc(var(--dir) * -56px)); transition-duration:.38s, .25s, .18s, .18s}
+.hfeat__panel .hook-more{margin-left:auto}
+.hfeat__grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--sp-4)}
+.hfeat__card{position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:16px; background:var(--bg); box-shadow:0 0 0 1px var(--hair); cursor:pointer}
+/* 칸 전체가 솔루션 상세 링크 — 제목 링크를 칸 크기로 늘린다. 출처 링크는 그 위에 따로 눌린다 (BD-142).
+   호버: 살짝 떠오르고 그림자 · 누름: 조금 눌린다 */
+.hfeat__a{color:inherit; text-decoration:none}
+.hfeat__a::after{content:""; position:absolute; inset:0; z-index:1}
+.hfeat__card:hover{translate:0 -3px; box-shadow:0 0 0 1px var(--line), 0 14px 30px -18px rgba(20,20,43,.35)}
+.hfeat__card:active{translate:0 -1px; scale:.99}
+.hfeat__card:has(.hfeat__a:focus-visible){outline:2px solid var(--brand); outline-offset:2px}
+.hfeat__a:focus-visible{outline:none}
+.hfeat__card:hover .hfeat__a{color:var(--brand)}
+.hfeat__shot{margin:0; aspect-ratio:16/10; overflow:hidden; background:#fff; box-shadow:0 1px 0 var(--hair)}
+.hfeat__shot img{display:block; width:100%; height:100%; object-fit:cover; object-position:left top}
+.hfeat__txt{display:flex; flex-direction:column; gap:6px; padding:var(--sp-4) var(--sp-5) var(--sp-5); flex:1}
+.hfeat__txt b{display:flex; align-items:baseline; gap:8px; font-size:17px; letter-spacing:-.015em; line-height:1.35}
+.hfeat__n{font-family:var(--mono); font-size:var(--text-tag); font-weight:500; color:var(--sc)}
+.hfeat__txt p{margin:0; font-size:var(--text-card); line-height:1.55; color:var(--muted)}
+.hfeat__src{position:relative; z-index:2; margin-top:auto; padding-top:var(--sp-2); font-size:12.5px; color:var(--muted); text-decoration:none; align-self:flex-start}
+.hfeat__src:hover{color:var(--text); text-decoration:underline}
+@media (max-width:760px){
+  .hfeat{margin-top:var(--sp-7)}
+  .hfeat__tabs{gap:var(--sp-2); -webkit-mask-image:linear-gradient(90deg, #000 85%, transparent); mask-image:linear-gradient(90deg, #000 85%, transparent)}
+  .hfeat__tab{font-size:14px; padding:0 var(--sp-2)}
+  .hfeat__tab::after{left:var(--sp-2); right:var(--sp-2)}
+  .hfeat__grid{grid-template-columns:1fr; gap:var(--sp-3)}
+  .hfeat__card{flex-direction:row; align-items:stretch}
+  .hfeat__shot{flex:none; width:112px; aspect-ratio:auto; box-shadow:1px 0 0 var(--hair)}
+  .hfeat__txt{padding:var(--sp-3) var(--sp-4); gap:4px}
+  .hfeat__txt b{font-size:15.5px}
+  .hfeat__txt p{font-size:13.5px}
+}
+
+/* 표어의 「MS 오피스」 아래 아이콘 꾸러미 (D-107 · D-108 · D-109) — Excel · PowerPoint · Outlook · Teams 네 개(25px · 휴대폰 22px, D-110 · 78% 불투명 — 호버 때 또렷이)를
+   낱말 바로 아래 살짝 겹친 줄로 둔다. 낱말과 아이콘을 세로로 묶은 inline-flex 라, 그 줄만 아이콘만큼 높아지고 줄바꿈된 다음 줄과 겹치지 않는다.
+   표어 위 여백은 원래대로(없음), 아래 여백은 아이콘 높이만큼 덜어(32 → 12px) 글자에서 버튼까지 거리를 원래(32px)와 비슷하게(34px) 둔다. 처음 나타날 때 하나씩 내려오고, 호버 때 펼쳐진다 */
+.hero2 .hero__h{margin-bottom:var(--sp-3)}
+.office{display:inline-flex; flex-direction:column; align-items:center; white-space:nowrap; color:var(--text); font-weight:650; cursor:default}
+.office__ics{display:flex; margin-top:2px; line-height:0}
+.office__ics img{flex:none; width:25px; height:25px; margin-left:-5px; object-fit:contain; opacity:.78;
+  transform:translateY(calc((var(--o) - 1.5) * (var(--o) - 1.5) * -1px)) rotate(calc((var(--o) - 1.5) * -6deg));
+  filter:drop-shadow(0 1px 2px rgba(20,20,43,.16)); transition:margin .25s var(--ease-out), transform .25s var(--ease-out), opacity .25s ease}
+.office__ics img:first-child{margin-left:0}
+.office:hover .office__ics img{margin-left:2px; transform:none; opacity:1}
+.intro .office__ics img{animation:office-pop .5s var(--ease-out) backwards; animation-delay:calc(.45s + var(--o) * .07s)}
+@keyframes office-pop{from{opacity:0; translate:0 -6px; scale:.7}}
+/* 휴대폰 폭에서는 표어가 두 줄이 되고 아이콘은 첫 줄 아래(두 줄 사이)에 들어가므로, 마지막 줄에서 버튼까지는 원래 여백(32px) 그대로 */
+@media (max-width:560px){ .office__ics img{width:22px; height:22px; margin-left:-4px} .hero2 .hero__h{margin-bottom:var(--sp-6)} }
+/* 휴대폰은 아이콘을 낱말 위로 (D-111) — 낱말은 글줄에 그대로 두고(기준선 유지) 아이콘만 낱말 위에 띄운다. 「MS 오피스」는 네 언어 모두
+   표어 첫 줄에 오므로, 표어 위에 아이콘 자리(24px)를 두고 표어를 12px 끌어올려 훅 → 아이콘 12px · 훅 → 글자 36px. 부채꼴은 위로 볼록 */
+@media (max-width:560px){
+  .office{display:inline-block; position:relative}
+  .office__ics{position:absolute; left:50%; bottom:calc(100% + 2px); margin:0; transform:translateX(-50%)}
+  .hero2 .hero__h{padding-top:24px}
+  .office__ics img{transform:translateY(calc((var(--o) - 1.5) * (var(--o) - 1.5) * 1px)) rotate(calc((var(--o) - 1.5) * 6deg))}
+  .hero2 .hero__h{margin-top:calc(-1 * var(--sp-3))}
+  .intro .office__ics img{animation-name:office-pop-up}
+}
+@keyframes office-pop-up{from{opacity:0; translate:0 6px; scale:.7}}

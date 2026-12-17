@@ -8,3 +8,4 @@ dist-artifact-rel/
 .env
 .env.*
 !.env.example
+dist-biportal/

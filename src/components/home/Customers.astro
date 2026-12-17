@@ -14,7 +14,7 @@ const cases = (await casesFor(loc)).slice(0, 3);
 <section class="sec" id="cases" aria-labelledby="cases-h" data-parity="customers">
   <div class="wrap">
     <div class="sec-head"><h2 id="cases-h">{t('home.cases.title')}</h2>{cases.length > 0 && <a class="more" href={lurl(ROUTES.customers, loc)}>{t('home.cases.more')} <span class="arrow" aria-hidden="true">→</span></a>}</div>
-    {cases.length > 0 && <div class="cases">{cases.map((c) => <CaseCard c={c} />)}</div>}
+    {cases.length > 0 && <div class="cases">{cases.map((c) => <CaseCard c={c} brief />)}</div>}
     <div class="indcols" id="logos-home">
       <div class="indcols__grid">
         {logosByIndustry().map((g, i) => (

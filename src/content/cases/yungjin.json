@@ -27,6 +27,7 @@
     "ja": "製薬営業の訪問・計画・実績を\nひとつの CRM で",
     "zh-hans": "医药销售的拜访、计划与业绩，\n统一在一个 CRM 中"
   },
+  "brief": {"ko": "제약 영업 방문·실적을 한 CRM에", "en": "Pharma sales visits and results in one CRM", "ja": "製薬営業の訪問・実績をひとつの CRM で", "zh-hans": "医药销售拜访与业绩统一在一个 CRM"},
   "sub": {
     "ko": "모바일 방문 관리부터 ERP 실적 조회와 영업 분석까지 Dynamics CRM으로 구축했습니다",
     "en": "From mobile visit management to ERP sales lookups and sales analysis, built on Dynamics CRM",

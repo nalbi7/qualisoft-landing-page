@@ -27,6 +27,7 @@
     "ja": "奨学生の選考から支給・メンタリングまで、\n財団の事業をひとつの CRM で",
     "zh-hans": "从奖学生选拔到发放与辅导，\n基金会业务统一在一个 CRM 中"
   },
+  "brief": {"ko": "장학 재단 사업을 한 CRM에서", "en": "A scholarship foundation's work in one CRM", "ja": "奨学財団の事業をひとつの CRM で", "zh-hans": "奖学基金会业务统一在一个 CRM"},
   "sub": {
     "ko": "장학 업무를 Dynamics CRM으로 구축하고, 웹 신청서와 고촌홀 예약 포털을 CRM과 이었습니다",
     "en": "Scholarship work built on Dynamics CRM, with web applications and the Gochon Hall booking portal connected to it",

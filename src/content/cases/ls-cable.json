@@ -31,6 +31,7 @@
     "ja": "海外施工プロジェクトの工程から損益まで、\nProject Operations ひとつで",
     "zh-hans": "海外施工项目从工程计划到损益，\n统一在 Project Operations 中管理"
   },
+  "brief": {"ko": "해외 시공 공정·손익을 한 곳에서", "en": "Global project schedules and profit in one place", "ja": "海外施工の工程と損益をひとつに", "zh-hans": "海外施工的工程与损益一处管理"},
   "sub": {
     "ko": "지중 · 해저 케이블 시공 프로젝트를 Dynamics 365 Project Operations 위에서 관리합니다",
     "en": "Underground and submarine cable projects run on Dynamics 365 Project Operations",

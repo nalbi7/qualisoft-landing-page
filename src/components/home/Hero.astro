@@ -1,23 +1,52 @@
 ---
-// 홈 화면 1 — 히어로 (11-screen-spec 4-2, 시안 home-2an.html 5차). 훅(D-017) · v7 예시 화면(D-018) · 첫 방문 등장(D-020 ④)
-// 훅의 다섯 상태는 장면 버튼의 data-* 에 실려 있고 home.ts 가 바꿔 끼운다. 훅은 장식이라 화면 낭독에서 숨긴다 — 같은 이름을 장면 버튼이 준다
+// 홈 화면 1 — 히어로 (11-screen-spec 4-2, 시안 home-2an.html 5차). 훅(D-017) · 첫 방문 등장(D-020 ④)
+// D-104: 예시 화면 모션(v7 창 다섯 장면, D-018)을 빼고 솔루션 핵심 기능을 실제 화면 그림 · 설명으로 보인다.
+// D-105: 솔루션 다섯 개를 차례로 넘기고(훅도 함께 바뀐다), 솔루션마다 차별점 세 가지만 — 고른 번호는 아래 HIGHLIGHTS.
+// 기능 글은 솔루션 콘텐츠(features), 그림은 솔루션 상세와 같은 Microsoft Learn 그림(config/learn-shots.json, CC BY 4.0 — 그림마다 출처 링크)
 import { getCollection } from 'astro:content';
 import DemoButton from '../DemoButton.astro';
+import NewWindow from '../NewWindow.astro';
 import KakaoButton from '../KakaoButton.astro';
-import windowHtml from '../journey-window.html?raw';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SHOTS from '../../config/learn-shots.json';
+import { learnPage } from '../solution/ms';
 import { useT, tx } from '../../i18n';
 import { url, lurl, ROUTES, type SolutionSlug } from '../../config/routes';
 const loc = Astro.currentLocale;
 const t = useT(loc);
 const scenes = (await getCollection('solutions')).filter((s) => s.data.hook).sort((a, b) => a.data.order - b.data.order);
 const first = scenes[0];
-// 예시 화면의 글자는 {{win.키}} 자리 — 지금 언어 글로 채운다(i18n/<언어>/window.json). 글자는 HTML 로 넣지 않는다
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const win = windowHtml.replace(/^<!--[\s\S]*?-->\n/, '').replaceAll('{BASE}', import.meta.env.BASE_URL)
-  .replace(/\{\{(win\.[\w.]+)\}\}/g, (_, k: string) => esc(t(k)))
-  // 예시 화면 안의 창 제목은 페이지의 제목 단계가 아니다 — h1 바로 밑에 h4 가 와 단계를 건너뛰었다(검색 · 화면 낭독). 같은 모양의 문단으로 (D-040, home.css .scr__h)
-  .replace(/<h4>/g, '<p class="scr__h">').replace(/<\/h4>/g, '</p>');
+// 솔루션마다 차별점 세 가지 — features 의 번호(0부터). 훅 한 줄이 약속하는 것과 Microsoft 365 와 이어지는 것을 고른다 (D-105)
+//  CRM 「영업과 고객 서비스를 하나의 고객 기록으로」 → 영업 기회 · Outlook · Teams 협업 · 케이스 SLA
+//  Project Operations 「견적부터 수행 · 청구까지」 → 견적 · 계약 · 리소스 예약 · 청구
+//  Customer Insights 「데이터를 모아 여정을 자동으로」 → 데이터 통합 · 통합 프로필 · 트리거 여정
+//  Power BI · Fabric 「데이터는 한곳에, 지표는 한 화면에」 → OneLake · 의미 체계 모델 · 업무 화면 안의 보고서
+//  Power Platform 「표준에 없는 업무는 앱과 자동화로」 → 업무 앱 · 흐름과 승인 · 에이전트
+const HIGHLIGHTS: Record<string, number[]> = {
+  'dynamics-365-crm': [0, 2, 4],
+  'project-operations': [0, 2, 4],
+  'customer-insights': [0, 1, 3],
+  'power-bi-fabric': [0, 2, 5],
+  'power-platform': [0, 1, 3],
+};
+type Shot = { page: string; file: string; files?: Record<string, string>; alt: { ko: string } & Record<string, string> };
+const imgs = import.meta.glob<ImageMetadata>('../../assets/learn/*', { eager: true, import: 'default' });
+const pick = (sh: Shot) => imgs[`../../assets/learn/${sh.files?.[loc ?? 'ko'] ?? sh.file}`];
+const panels = scenes.map((s) => {
+  const shots = (SHOTS as Record<string, (Shot | null)[]>)[s.id] ?? [];
+  const idx = HIGHLIGHTS[s.id] ?? [0, 1, 2];
+  // 카드는 솔루션 상세의 그 핵심 기능 줄로 간다 — `#feat-N` 이 그 줄을 펼친다 (D-114, scripts/solution.ts)
+  const feats = idx.map((n) => ({ f: s.data.features[n], sh: shots[n], n })).filter((x) => x.f && x.sh && pick(x.sh));
+  return { s, feats, href: lurl(ROUTES.solution(s.id as SolutionSlug), loc) };
+});
 // 일 · 중 화면은 상담 언어를 데모 버튼 옆에 알린다 (IA §9 · R-11). 한국어 · 영어 상담 확인(H-06 해소, D-053)
+// 표어를 「MS 오피스」 앞 · 뒤로 나눠 그 낱말에 아이콘 꾸러미를 얹는다 — 낱말이 없는 언어판이면 통째로 둔다
+const title = t('home.hero.title'), office = t.has('home.hero.office') ? t('home.hero.office') : '';
+const cut = office ? title.indexOf(office) : -1;
+const titleHead = cut < 0 ? title : title.slice(0, cut), titleTail = cut < 0 ? '' : title.slice(cut + office.length);
+// Word 는 뺐다 (D-108, 사용자 지시)
+const OFFICE = [{ id: 'excel', name: 'Excel' }, { id: 'powerpoint', name: 'PowerPoint' }, { id: 'outlook', name: 'Outlook' }, { id: 'teams', name: 'Teams' }];
 const consult = t.has('common.consult') ? t('common.consult') : '';
 ---
 <section class="hero2" aria-labelledby="hero-h" data-parity="hero">
@@ -28,26 +57,45 @@ const consult = t.has('common.consult') ? t('common.consult') : '';
       <div class="hook__line"><span class="swap" id="hook-line">{(first.data.hook ? tx(first.data.hook, loc) : "")}</span></div>
     </div>
     <!-- 제목 한 줄 — 옛 랜딩 「기업의 핵심 프로세스 … CRM은 핵심 솔루션」의 의도를 잇는다. 강조 없이 (BD-019 · BD-021) -->
-    <h1 id="hero-h" class="hero__h rv" style="--i:2" data-parity="hero-h1">{t('home.hero.title')}</h1>
+    {/* 표어 — 옛 랜딩 표어 그대로 (D-107). 「MS 오피스」 글자 아래에 Excel · PowerPoint · Outlook · Teams 아이콘 꾸러미를 얹어
+        어떤 제품과의 통합인지 바로 알게 한다. 아이콘은 Microsoft 상표(2025 디자인, Docs/_design/assets/ms/office-*.svg) — 제품을 가리키는 용도로만 */}
+    <h1 id="hero-h" class="hero__h rv" style="--i:2" data-parity="hero-h1">{titleHead}{cut >= 0 && <span class="office" title={OFFICE.map((o) => o.name).join(' · ')}><span class="office__w">{office}</span><span class="office__ics" aria-hidden="true">{OFFICE.map((o, k) => <img src={url(`/assets/ms/office-${o.id}.svg`)} alt="" width="25" height="25" style={`--o:${k}`} />)}</span></span>}{titleTail}</h1>
     <div class="hero__acts rv" style="--i:3" data-parity="hero-acts">
       <DemoButton />
       <KakaoButton />
     </div>
     {consult && <p class="hero__consult rv" style="--i:3">{consult}</p>}
-    <div class="hero2__vis journey rv" style="--i:4" id="loop" role="group" aria-label={t('home.journey.group')} data-parity="journey">
-      <Fragment set:html={win} />
-      <div class="jctl">
-        <button class="icon-btn" id="loop-btn" type="button" aria-label={t('home.journey.pause')} data-label-pause={t('home.journey.pause')} data-label-play={t('home.journey.play')}>❚❚</button>
-        <div class="steps" role="group" aria-label={t('home.journey.choose')}>
-          <span class="steps__ind" aria-hidden="true"></span>
-          {scenes.map((s, i) => (
-            <button type="button" aria-current={i === 0 ? 'true' : undefined} data-go={i} style={`--sc: ${s.data.color}`}
-              data-name={s.data.name} data-line={(s.data.hook ? tx(s.data.hook, loc) : "")} data-color={s.data.color} data-icon={url(s.data.icon)}
-              data-href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)}><b><img src={url(s.data.icon)} alt={s.data.name} width="16" height="16">{String(i + 1).padStart(2, '0')}</b><span>{s.data.step}</span></button>
+    <!-- 솔루션 다섯 개를 7초마다 넘긴다 — 이름 버튼으로 고르면 그 솔루션으로, 고른 버튼을 한 번 더 누르거나 칸(그림 · 설명)을 누르면 솔루션 상세로 (BD-142). 5초 넘게 움직이므로 정지 버튼을 둔다 (13-accessibility-spec §5, WCAG 2.2.2) -->
+    <div class="hfeat rv" id="hfeat" style={`--i:4; --sc:${first.data.color}`} role="group" aria-label={t('home.journey.group')} data-parity="hero-features">
+      <div class="hfeat__bar">
+        <div class="hfeat__tabs">
+          {panels.map(({ s }, k) => (
+            <button type="button" class="hfeat__tab" data-go={k} data-name={s.data.name} data-line={s.data.hook ? tx(s.data.hook, loc) : ''} data-color={s.data.color} data-icon={url(s.data.icon)} data-href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)} aria-controls={`hf-p${k}`} aria-current={k === 0 ? 'true' : undefined} style={`--sc:${s.data.color}`}>
+              <img src={url(s.data.icon)} alt="" width="20" height="20"><span translate="no">{s.data.navName ?? s.data.name}</span>
+            </button>
           ))}
         </div>
+        <button type="button" class="hfeat__play" id="hfeat-btn" data-label-pause={t('home.journey.pause')} data-label-play={t('home.journey.play')} aria-label={t('home.journey.pause')}><span aria-hidden="true">❚❚</span></button>
       </div>
-      <a class="hook-more" id="hook-more" href={lurl(ROUTES.solution(first.id as SolutionSlug), loc)} aria-label={`${first.data.name} — ${t('home.journey.more')}`}>{t('home.journey.more')} <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="hfeat__panels">
+        {panels.map(({ s, feats, href }, k) => (
+          <div class="hfeat__panel" id={`hf-p${k}`} data-on={k === 0 ? '' : undefined} role="group" aria-label={`${s.data.name} ${t('solution.features.title')}`}>
+            <ol class="hfeat__grid">
+              {feats.map(({ f, sh, n }, i) => (
+                <li class="hfeat__card" style={`--k:${i}`}>
+                  <figure class="hfeat__shot"><Image src={pick(sh!)} alt={tx(sh!.alt, loc)} widths={[400, 640, 960]} sizes="(max-width: 760px) 112px, 400px" format="webp" quality={80} loading={k === 0 ? 'eager' : 'lazy'} /></figure>
+                  <div class="hfeat__txt">
+                    <b><span class="hfeat__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><a class="hfeat__a" href={`${href}#feat-${n + 1}`} tabindex={k === 0 ? undefined : -1}>{tx(f!.title, loc)}</a></b>
+                    <p>{tx(f!.text, loc)}</p>
+                    <a class="hfeat__src" href={learnPage(sh!.page, loc)} target="_blank" rel="noopener" tabindex={k === 0 ? undefined : -1}>{t('solution.shot.source')} · Microsoft Learn <NewWindow /></a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a class="hook-more" href={href} tabindex={k === 0 ? undefined : -1} aria-label={`${s.data.name} — ${t('home.journey.more')}`}>{t('home.journey.more')} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>

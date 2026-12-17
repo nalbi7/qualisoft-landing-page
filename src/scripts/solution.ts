@@ -61,6 +61,26 @@ featItems.forEach((item, idx) => {
 featMobileMq.addEventListener('change', syncFeatLayout);
 syncFeatLayout();
 
+// 주소 끝 `#feat-N` — 홈 히어로 카드에서 온 경우 그 기능 줄을 펼치고(나머지는 닫음) 그 줄로 내린다 (D-114).
+// PC 2단 배치에서는 오른쪽 그림이 함께 보이도록 「핵심 기능」 제목으로, 휴대폰은 그 줄로. 헤더 · 솔루션 띠에 가리지 않게 그만큼 띄운다
+const openFeatFromHash = () => {
+  const m = /^#feat-(\d+)$/.exec(location.hash);
+  const idx = m ? Number(m[1]) - 1 : -1;
+  const item = featItems[idx];
+  if (!item) return;
+  featItems.forEach((other) => { other.open = other === item; });
+  syncFeatShot(idx);
+  const target = featMobileMq.matches ? item : document.querySelector<HTMLElement>('.sp2__h2--features') ?? item;
+  const nav = document.querySelector('.nav')?.getBoundingClientRect().height ?? 64;
+  const bar = document.querySelector<HTMLElement>('.solution-bar')?.offsetHeight ?? 0;
+  const go = () => scrollTo({ top: target.getBoundingClientRect().top + scrollY - nav - bar - 16, behavior: 'instant' });
+  go();
+  // 브라우저가 문서를 다 읽은 뒤 주소의 #feat-N 줄로 한 번 더 건너뛰므로, 그 뒤에 다시 맞춘다
+  if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(go, 0), { once: true });
+};
+openFeatFromHash();
+addEventListener('hashchange', openFeatFromHash);
+
 // 왼쪽 영역을 지나면 헤더 아래에서 솔루션을 선택한다. 본문에는 고정 왼쪽 열을 남기지 않는다.
 const solutionSide = document.querySelector<HTMLElement>('.sp2__side');
 const solutionBar = document.querySelector<HTMLElement>('.solution-bar');

@@ -2,7 +2,7 @@
 // 핵심 기능 — 「+」로 펼치는 여섯 줄, 첫 줄만 펼친 채 (11-screen-spec 5-1 ⑤, 시안 accs). 여닫기는 scripts/solution.ts
 // Copilot 페이지는 같은 자리에 「솔루션별 Copilot」 여섯과 제공 범위 안내 한 줄 (11-screen-spec 5-1 Copilot)
 // 펼친 줄에는 그 기능의 실제 화면 — Microsoft Learn 문서의 그림을 언어판대로 (BD-034). 그림 목록은 config/learn-shots.json,
-// 파일은 src/assets/learn/ (빌드가 WebP 로 줄인다). 언어판 그림이 영어판과 같으면 한 장만 둔다. 출처는 그림 아래에 밝힌다(CC BY 4.0)
+// 파일은 src/assets/learn/ (빌드가 WebP 로 줄인다). 줄마다 `#feat-1` ~ `#feat-6` — 홈 히어로 카드가 이 주소로 와서 그 줄을 펼친다(D-114). 언어판 그림이 영어판과 같으면 한 장만 둔다. 출처는 그림 아래에 밝힌다(CC BY 4.0)
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -30,7 +30,7 @@ const pick = (sh: Shot) => {
 <div class="feat-split">
   <ul class="accs" data-parity="sol-features">
     {s.features.map((f, i) => (
-      <li>
+      <li id={`feat-${i + 1}`}>
         <details class="acc__item" open={i === 0} data-feat-idx={i}>
           <summary class="acc">{tx(f.title, loc)}<svg class="acc__chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="acc__body"><p>{tx(f.text, loc)}</p></div>

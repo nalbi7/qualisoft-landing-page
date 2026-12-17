@@ -1,6 +1,7 @@
 // 데모 신청 폼 클라이언트 로직 — Dataverse 영업문의(new_q4s) 직접 연동 (A3, A4, BD-106)
 // 국가 검색 드롭다운 및 솔루션별 예시 문장(Ghost Text · Tab 자동완성) 지원
 
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 const PERSONAL_DOMAINS = new Set([
   'gmail.com', 'googlemail.com', 'naver.com', 'hanmail.net', 'daum.net',
   'kakao.com', 'nate.com', 'hotmail.com', 'outlook.com', 'live.com',
@@ -405,7 +406,7 @@ function initGhostText(locale: string) {
     msgEl.placeholder = '';
     if (timer) clearInterval(timer);
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia(STILL_QUERY).matches;
     if (!animate || reduce) {
       ghostEl.textContent = str;
       return;

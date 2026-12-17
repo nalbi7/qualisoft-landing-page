@@ -30,6 +30,7 @@
     "ja": "営業と現場サービスをひとつの CRM に、\n日本本社の機械情報まで",
     "zh-hans": "销售与现场服务统一在一个 CRM 中，\n并接入日本总部的设备信息"
   },
+  "brief": {"ko": "영업·현장 서비스를 한 CRM에", "en": "Sales and field service in one CRM", "ja": "営業と現場サービスをひとつの CRM に", "zh-hans": "销售与现场服务统一在一个 CRM"},
   "sub": {
     "ko": "공작기계의 영업 · A/S 업무를 Dynamics 365로 옮기고 본사 시스템과 이었습니다",
     "en": "Machine tool sales and after-sales service moved to Dynamics 365 and connected to headquarters systems",

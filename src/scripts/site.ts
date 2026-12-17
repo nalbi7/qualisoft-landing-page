@@ -1,5 +1,6 @@
 // 모든 페이지의 공통 동작 — 시안 components.js 와 모바일 메뉴 스크립트를 옮겼다 (BD-001).
 // 스크립트가 없어도 본문 · 링크 · 데모 버튼은 그대로 동작한다. 떠 있는 창 · 배너 · 분석만 빠진다 (16-tech-architecture §4)
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
 import { countryLanguageRedirect } from './country-language';
 
@@ -18,7 +19,7 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-totop?.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+totop?.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia(STILL_QUERY).matches ? 'auto' : 'smooth' }));
 
 // 떠 있는 창 여닫기 — 버튼의 aria-expanded 와 창의 open 클래스(또는 hidden)를 함께 바꾼다
 // 초점 (13-accessibility §7 · BD-041): 메뉴는 초점이 밖으로 나가면 닫고, 고객지원 창은 열면 창 안 첫 항목으로,
@@ -54,11 +55,12 @@ function toggler(btn: HTMLElement | null, panel: HTMLElement | null, useHidden: 
     wrap.addEventListener('focusout', (e) => { if (isOpen() && !wrap.contains(e.relatedTarget as Node)) set(false); });
   }
 }
+toggler($('#dd-btn'), $('#dd-menu'), false, 'menu');   // 탑바 「솔루션 ⌄」 (BD-142)
 toggler($('#support-btn'), $('#support-panel'), true, 'dialog');
 // 탑바 솔루션 호버 — 「리퀴드 커서 리빌」 (BD-132). 마우스 위치를 아이콘 상자(142px, 링크 가운데에 놓임) 안 좌표로 --mx · --my 에 넣으면
 // CSS 의 두 물방울(빠른 앞 방울 · 늦은 꼬리 방울)이 그 자리로 흘러가 아이콘을 드러낸다. 나갈 때는 좌표를 그대로 두어 그 자리에서 오므라들게.
 // 마우스일 때만, 움직임 줄이기 설정이면 하지 않는다(CSS 가 물방울 없이 아이콘 전체를 보인다)
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!matchMedia(STILL_QUERY).matches) {
   const ICON_HALF = 71;
   document.querySelectorAll<HTMLElement>('.nav__links--sols a[style*="--ic"]').forEach((a) => {
     const move = (e: PointerEvent) => {
@@ -275,7 +277,7 @@ document.addEventListener('click', (e) => {
 // 좌우는 최대 3.5% 만 깎아 글자 · 버튼이 잘리지 않는다. 움직임 줄이기면 펼친 채 둔다
 const band = $('.band');
 const bandBox = band?.querySelector<HTMLElement>('.band__box');
-if (band && bandBox && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (band && bandBox && !matchMedia(STILL_QUERY).matches) {
   band.classList.add('qlab-arch-portal');
   let ticking = false;
   const updateArch = () => {

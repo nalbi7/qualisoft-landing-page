@@ -8,6 +8,7 @@
 // 이 파일은 다크로 바뀔 때만 따로 불러온다(ambient-dark.ts 의 import()). 켜고 끄는 것도 거기서 — show() · hide()
 
 // ── Reference frame ─────────────────────────────────────────────────────────
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 const REF_W = 1200
 const REF_H = 800
 const REF_ASPECT = REF_W / REF_H
@@ -718,7 +719,7 @@ interface Programs {
     field: WebGLProgram
 }
 
-const still = matchMedia("(prefers-reduced-motion: reduce)")
+const still = matchMedia(STILL_QUERY)
 let canvas: HTMLCanvasElement | null = null
 let gl: WebGL2RenderingContext | null = null
 let prog: Programs | null = null

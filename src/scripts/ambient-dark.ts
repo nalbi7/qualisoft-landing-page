@@ -4,6 +4,12 @@
 // 자동 전환(12초 · 움직이면 밝게)은 멈추고, 누를 때마다 서서히 바뀐다 (D-034). 나타남 · 고른 쪽은 이 탭이 열려 있는 동안 기억한다(sessionStorage) — 새로고침하면 지운다(Base.astro, D-038).
 // 모든 페이지에서 부른다(layouts/Base.astro, D-035). 검토용으로 주소에 ?theme=dark 를 붙이면 처음부터 어둡고, ?theme=light 면 전환하지 않는다
 
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
+// D-104 (사용자, 2026-12-17): 12초 무반응 자동 다크 전환과 모래시계 빛은 되살리고(D-103 을 되돌림), 네온 테두리만 끈다.
+//  NEON 을 true 로 하면 솔루션 판 네온 테두리가 다시 켜진다(홈 판은 D-102 로 없어져 상세 왼쪽 판에만 해당)
+const AUTO_DARK = true;
+const HOURGLASS = true;
+const NEON = false;
 (() => {
   // 어두워지기까지 무반응 시간 — 처음은 12초, 다크 · 라이트 버튼이 한 번 나타난 뒤(이 탭에서 한 번 어두워진 뒤)는 1분 (D-049)
   const IDLE = 12_000;
@@ -25,6 +31,7 @@
   let fx: Promise<typeof import('./hourglass')> | null = null;
   let hg: typeof import('./hourglass') | null = null;
   const glowOn = (arrive = false) => {
+    if (!HOURGLASS) return;
     let resume: { clock: number; flowPos: number; at: number } | undefined;
     if (arrive) { try { resume = JSON.parse(store.get('hg-flow') ?? 'null') ?? undefined; } catch { /* 없음 */ } }
     try { sessionStorage.removeItem('hg-flow'); } catch { /* 없음 */ }
@@ -35,7 +42,7 @@
   addEventListener('pagehide', () => { if (dark && hg?.isOn()) store.set('hg-flow', JSON.stringify({ ...hg.flow(), at: Date.now() })); });
   // 솔루션 판의 네온 테두리(scripts/neon-border.ts, D-038 홈 · D-039 상세) — 판이 있는 쪽에서만, 다크로 바뀌기 시작할 때 켠다(테마와 함께 드러난다)
   let nx: Promise<typeof import('./neon-border')> | null = null;
-  const neonOn = () => { if (!document.querySelector('#pnl, .sp2__panel')) return; (nx ??= import('./neon-border')).then((m) => { if (dark) m.show(); }).catch(() => {}); };
+  const neonOn = () => { if (!NEON || !document.querySelector('#pnl, .sp2__panel')) return; (nx ??= import('./neon-border')).then((m) => { if (dark) m.show(); }).catch(() => {}); };
   const neonOff = (dur: number) => { nx?.then((m) => m.hide(dur)).catch(() => {}); };
 
   // 하늘 (D-038) — 바뀌는 동안 화면 맨 뒤(.sky, 모래시계 빛 밑)를 하늘처럼 물들인다. 위 · 아래 두 색의 세로 그라데이션.
@@ -45,7 +52,7 @@
   // 도중에 반대로 바뀌면 지금 하늘을 그 자리에 멈춰 두고(commitStyles) 그 위에 새 하늘을 올린다 — 색이 튀지 않는다. 끝나면 모두 걷어 낸다
   const SKY_TO_DARK: [string, string, number][] = [['#F7F7FA', '#F7F7FA', 0], ['#FFB04A', '#FFE27A', 0.3], ['#1F2B5C', '#F08BA8', 0.62], ['#0A0A0A', '#0A0A0A', 1]];
   const SKY_TO_LIGHT: [string, string, number][] = [['#0A0A0A', '#0A0A0A', 0], ['#0F1A3A', '#2C4A80', 0.5], ['#F7F7FA', '#F7F7FA', 1]];
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = matchMedia(STILL_QUERY);
   let skies: { el: HTMLElement; anims: Animation[] }[] = [];
   let skyEnd = 0;
   const skyRun = (on: boolean, dur: number) => {
@@ -122,6 +129,7 @@
     return;
   }
 
+  if (!AUTO_DARK) { label(); return; }
   for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart'] as const) addEventListener(ev, wake, { passive: true });
   // 다른 탭에 가 있는 동안은 세지 않는다 — 돌아오면 밝은 채로 다시 센다
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(idle); else wake(); });

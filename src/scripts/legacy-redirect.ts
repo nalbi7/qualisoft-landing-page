@@ -1,6 +1,7 @@
 // 구 주소 이동 — 404 페이지가 들어온 주소를 대응표(config/legacy-redirects.json)에서 찾아 새 주소로 옮긴다 (19-seo-spec §6 · M-03).
 // GitHub Pages는 서버 301이 없어 사람 방문자를 옮기는 장치로만 본다. 모르는 주소면 아무것도 하지 않고 404 안내가 그대로 보인다.
 // 대응표의 `_note` 는 싣지 않는다 — 이름으로 rules 만 가져와 번들에서 빠진다
+import { STILL_QUERY } from '../config/motion.mjs';   // OS 움직임 줄이기를 읽을지 (D-102)
 import { rules } from '../config/legacy-redirects.json';
 import { url } from '../config/routes';
 
@@ -33,6 +34,6 @@ if (to !== undefined && move && not && link) {
   link.href = target;
   not.hidden = true;
   move.hidden = false;
-  const now = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now = matchMedia(STILL_QUERY).matches;
   setTimeout(() => location.replace(target), now ? 0 : DELAY);
 }

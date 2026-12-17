@@ -7,17 +7,19 @@ import { useT, tx } from '../i18n';
 import { url, lurl, ROUTES } from '../config/routes';
 import { logoById, logoSrc, logoName } from '../config/customers';
 import '../styles/case-card.css';
-interface Props { c: CollectionEntry<'cases'> }
-const { c } = Astro.props;
+// brief — 홈 「같은 고민을 먼저 푼 회사들」은 기사 제목 대신 한 줄 요약 제목을 쓴다 (BD-142, 사용자 지시 2026-12-17).
+//   「과제 → 결과」는 빼고 로고를 키운다 (D-112 · D-113)
+interface Props { c: CollectionEntry<'cases'>; brief?: boolean }
+const { c, brief = false } = Astro.props;
 const d = c.data;
 const loc = Astro.currentLocale;
 const t = useT(loc);
 const sol = await getEntry('solutions', d.solutions[0]);
 const logo = logoById(d.customer);
 ---
-<a class="case" href={lurl(ROUTES.case(c.id), loc)} data-todo={d.pending}>
+<a class:list={['case', { 'case--brief': brief }]} href={lurl(ROUTES.case(c.id), loc)} data-todo={d.pending}>
   <div class="tags"><span class="tag">{tx(d.industry, loc)}</span>{sol && <span class="tag"><img class="pi" src={url(sol.data.icon)} alt={sol.data.name} width="24" height="24">{sol.data.name}</span>}</div>
   <img class:list={['case__co', { 'on-dark': logo.onDark }]} src={logoSrc(logo)} width={logo.w} height={logo.h} alt={logoName(logo, loc)} loading="lazy">
-  <h3>{tx(d.title, loc).replace('\n', ' ')}</h3>
-  <dl class="flow"><dt>{t('case.task')}</dt><dd>{tx(d.card.task, loc)}</dd><dt>{t('case.result')}</dt><dd>{tx(d.card.result, loc)}</dd></dl>
+  <h3 class:list={{ case__brief: brief && d.brief }}>{brief && d.brief ? tx(d.brief, loc) : tx(d.title, loc).replace('\n', ' ')}</h3>
+  {!brief && <dl class="flow"><dt>{t('case.task')}</dt><dd>{tx(d.card.task, loc)}</dd><dt>{t('case.result')}</dt><dd>{tx(d.card.result, loc)}</dd></dl>}
 </a>

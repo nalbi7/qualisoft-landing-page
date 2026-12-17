@@ -27,6 +27,7 @@
     "ja": "散らばった顧客情報をひとつの画面に、\n共通メールまで CRM で",
     "zh-hans": "分散的客户信息汇于一屏，\n共享邮箱也在 CRM 中处理"
   },
+  "brief": {"ko": "흩어진 고객 정보를 한 화면에", "en": "Scattered customer data on one screen", "ja": "散らばった顧客情報をひとつの画面に", "zh-hans": "分散的客户信息汇于一屏"},
   "sub": {
     "ko": "유전체 분석 서비스의 고객 · 견적 · 수주를 Dynamics CRM으로 모으고 사내 시스템과 이었습니다",
     "en": "Customers, quotes and orders for genomics services brought into Dynamics CRM and connected to in-house systems",

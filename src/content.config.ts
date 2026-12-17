@@ -54,6 +54,7 @@ const cases = defineCollection({
     period: text,                     // 기간 (예: 2025.02 – 2026.11)
     title: text,                      // h1
     sub: text,                        // 제목 아래 한 줄
+    brief: text.optional(),           // 홈 사례 카드의 한 줄 제목 (BD-142) — 없으면 title
     card: z.object({ task: text, result: text }),   // 사례 카드의 「과제 → 결과」 (≤40자)
     description: text,                // meta description
     challenge: z.array(text).min(1),  // 01 과제 — 문단
