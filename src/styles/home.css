@@ -390,3 +390,15 @@ body.has-cookie .dock{bottom:110px}
   .intro .office__ics img{animation-name:office-pop-up}
 }
 @keyframes office-pop-up{from{opacity:0; translate:0 6px; scale:.7}}
+
+/* BI Portal 버튼 (D-118) — 히어로: 「이 솔루션 자세히 보기」 왼쪽에 「데모 보고서 확인」, 솔루션 카드: 카드 안 알약 버튼(카드 전체 링크 위에 따로 눌림) */
+.hook-acts{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--sp-2) var(--sp-5)}
+.hfeat__panel .hook-acts .hook-more{margin-left:0}
+.hfeat__panel .hook-more--bi{color:var(--text)}   /* Power BI 노랑은 흰 바탕 글자 대비가 모자라 본문색 */
+.hfeat__panel .hook-more--bi .ext{margin-left:2px}
+.solcard__pill{position:relative; z-index:1; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:32px; margin-top:var(--sp-1); padding:5px 14px; border-radius:999px;
+  font-size:13px; font-weight:600; color:var(--text); text-decoration:none; background:color-mix(in srgb, var(--c) 14%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
+  transition:background .15s ease}
+.solcard__pill:hover{background:color-mix(in srgb, var(--c) 26%, transparent)}
+.solcard__pill:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+@media (max-width:560px){ .solcard__pill{min-height:28px; padding:4px 10px; font-size:12px} }

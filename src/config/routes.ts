@@ -47,3 +47,10 @@ export const ROUTES = {
 // 사례 기사는 content/cases/ 의 편만 싣는다 (H-02 · BD-036). 0편이면 목록 · 헤더 링크 · 홈 사례 카드를 함께 끈다 (IA 7항)
 export const PUBLISHED_CASES: readonly string[] = Object.keys(import.meta.glob('../content/cases/*.json')).map((p) => p.replace(/^.*\/|\.json$/g, ''));
 export const HAS_CASES = PUBLISHED_CASES.length > 0;
+
+// Power BI 쇼케이스 「BI Portal」 (별도 사이트, D-118) — 언어별 첫 화면. 데모 보고서는 예시 보고서 구간 #exhibit
+export const BI_PORTAL_SLUG: SolutionSlug = 'power-bi-fabric';
+export function biPortal(locale?: string, hash = ''): string {
+  const seg = locale && locale !== 'ko' ? `${locale}/` : '';
+  return `https://www.biportal.kr/${seg}${hash}`;
+}

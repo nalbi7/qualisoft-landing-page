@@ -79,7 +79,7 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getEl
   box.style.setProperty('--beat', `${BEAT}ms`);
   tabs.forEach((t) => t.addEventListener('click', () => {
     const n = Number(t.dataset.go);
-    if (n === i && t.dataset.href) { location.href = t.dataset.href; return; }
+    if (n === i && t.dataset.href) { if (t.dataset.ext !== undefined) window.open(t.dataset.href, '_blank', 'noopener'); else location.href = t.dataset.href; return; }
     show(n); tick();
   }));
   btn.addEventListener('click', () => { if (!playing) hold = false; setPlay(!playing); });

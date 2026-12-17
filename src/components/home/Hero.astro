@@ -12,7 +12,7 @@ import type { ImageMetadata } from 'astro';
 import SHOTS from '../../config/learn-shots.json';
 import { learnPage } from '../solution/ms';
 import { useT, tx } from '../../i18n';
-import { url, lurl, ROUTES, type SolutionSlug } from '../../config/routes';
+import { url, lurl, ROUTES, type SolutionSlug, biPortal, BI_PORTAL_SLUG } from '../../config/routes';
 const loc = Astro.currentLocale;
 const t = useT(loc);
 const scenes = (await getCollection('solutions')).filter((s) => s.data.hook).sort((a, b) => a.data.order - b.data.order);
@@ -38,7 +38,7 @@ const panels = scenes.map((s) => {
   const idx = HIGHLIGHTS[s.id] ?? [0, 1, 2];
   // 카드는 솔루션 상세의 그 핵심 기능 줄로 간다 — `#feat-N` 이 그 줄을 펼친다 (D-114, scripts/solution.ts)
   const feats = idx.map((n) => ({ f: s.data.features[n], sh: shots[n], n })).filter((x) => x.f && x.sh && pick(x.sh));
-  return { s, feats, href: lurl(ROUTES.solution(s.id as SolutionSlug), loc) };
+  return { s, feats, href: lurl(ROUTES.solution(s.id as SolutionSlug), loc), bi: s.id === BI_PORTAL_SLUG };
 });
 // 일 · 중 화면은 상담 언어를 데모 버튼 옆에 알린다 (IA §9 · R-11). 한국어 · 영어 상담 확인(H-06 해소, D-053)
 // 표어를 「MS 오피스」 앞 · 뒤로 나눠 그 낱말에 아이콘 꾸러미를 얹는다 — 낱말이 없는 언어판이면 통째로 둔다
@@ -70,7 +70,7 @@ const consult = t.has('common.consult') ? t('common.consult') : '';
       <div class="hfeat__bar">
         <div class="hfeat__tabs">
           {panels.map(({ s }, k) => (
-            <button type="button" class="hfeat__tab" data-go={k} data-name={s.data.name} data-line={s.data.hook ? tx(s.data.hook, loc) : ''} data-color={s.data.color} data-icon={url(s.data.icon)} data-href={lurl(ROUTES.solution(s.id as SolutionSlug), loc)} aria-controls={`hf-p${k}`} aria-current={k === 0 ? 'true' : undefined} style={`--sc:${s.data.color}`}>
+            <button type="button" class="hfeat__tab" data-go={k} data-name={s.data.name} data-line={s.data.hook ? tx(s.data.hook, loc) : ''} data-color={s.data.color} data-icon={url(s.data.icon)} data-href={s.id === BI_PORTAL_SLUG ? biPortal(loc) : lurl(ROUTES.solution(s.id as SolutionSlug), loc)} data-ext={s.id === BI_PORTAL_SLUG ? '' : undefined} aria-controls={`hf-p${k}`} aria-current={k === 0 ? 'true' : undefined} style={`--sc:${s.data.color}`}>
               <img src={url(s.data.icon)} alt="" width="20" height="20"><span translate="no">{s.data.navName ?? s.data.name}</span>
             </button>
           ))}
@@ -78,7 +78,7 @@ const consult = t.has('common.consult') ? t('common.consult') : '';
         <button type="button" class="hfeat__play" id="hfeat-btn" data-label-pause={t('home.journey.pause')} data-label-play={t('home.journey.play')} aria-label={t('home.journey.pause')}><span aria-hidden="true">❚❚</span></button>
       </div>
       <div class="hfeat__panels">
-        {panels.map(({ s, feats, href }, k) => (
+        {panels.map(({ s, feats, href, bi }, k) => (
           <div class="hfeat__panel" id={`hf-p${k}`} data-on={k === 0 ? '' : undefined} role="group" aria-label={`${s.data.name} ${t('solution.features.title')}`}>
             <ol class="hfeat__grid">
               {feats.map(({ f, sh, n }, i) => (
@@ -92,7 +92,10 @@ const consult = t.has('common.consult') ? t('common.consult') : '';
                 </li>
               ))}
             </ol>
-            <a class="hook-more" href={href} tabindex={k === 0 ? undefined : -1} aria-label={`${s.data.name} — ${t('home.journey.more')}`}>{t('home.journey.more')} <span class="arrow" aria-hidden="true">→</span></a>
+            <div class="hook-acts">
+              {bi && <a class="hook-more hook-more--bi" href={biPortal(loc, '#exhibit')} target="_blank" rel="noopener" tabindex={k === 0 ? undefined : -1}>{t('bi.demo')} <NewWindow /></a>}
+              <a class="hook-more" href={href} tabindex={k === 0 ? undefined : -1} aria-label={`${s.data.name} — ${t('home.journey.more')}`}>{t('home.journey.more')} <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
         ))}
       </div>
