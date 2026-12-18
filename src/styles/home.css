@@ -367,8 +367,9 @@ body.has-cookie .dock{bottom:110px}
    표어 위 여백은 원래대로(없음), 아래 여백은 아이콘 높이만큼 덜어(32 → 12px) 글자에서 버튼까지 거리를 원래(32px)와 비슷하게(34px) 둔다. 처음 나타날 때 하나씩 내려오고, 호버 때 펼쳐진다 */
 .hero2 .hero__h{margin-bottom:var(--sp-3)}
 .office{display:inline-flex; flex-direction:column; align-items:center; white-space:nowrap; color:var(--text); font-weight:650; cursor:default}
-.office__ics{display:flex; margin-top:2px; line-height:0}
-.office__ics img{flex:none; width:25px; height:25px; margin-left:-5px; object-fit:contain; opacity:.78;
+/* 아이콘 줄은 폭 0 · 가운데 — 펼쳐져도(호버 · 누름) 낱말 상자가 넓어지지 않아 「MS 오피스」 양옆에 틈이 생기지 않는다(D-130). 휴대폰은 아래에서 max-content 로 덮음 */
+.office__ics{display:flex; justify-content:center; width:0; margin-top:2px; line-height:0}
+.office__ics img{flex:none; max-width:none; width:25px; height:25px; margin-left:-5px; object-fit:contain; opacity:.78;
   transform:translateY(calc((var(--o) - 1.5) * (var(--o) - 1.5) * -1px)) rotate(calc((var(--o) - 1.5) * -6deg));
   filter:drop-shadow(0 1px 2px rgba(20,20,43,.16)); transition:margin .25s var(--ease-out), transform .25s var(--ease-out), opacity .25s ease}
 .office__ics img:first-child{margin-left:0}

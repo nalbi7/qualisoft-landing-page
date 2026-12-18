@@ -21,7 +21,7 @@ const parts = (s: (typeof sols)[number]) => {
   <div class="wrap">
     <div class="sec-head sec-head--stack">
       <h2 id="prod-h" class="big prod2__h">{t('home.products.title')}</h2>
-      <p class="lead prod2__lead">{t('home.products.lead')}</p>
+      <p class="lead prod2__lead">{t('home.products.lead').split('\n').map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</p>
     </div>
     <ul class="solgrid">
       {sols.map((s) => (
