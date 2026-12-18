@@ -148,3 +148,7 @@ button.shot__frame:hover .shot__zoom, button.shot__frame:focus-visible .shot__zo
 .ccard b{font-size:15px; line-height:1.45; font-weight:600; color:var(--text); text-wrap:balance}
 /* 휴대폰에서도 사례 칸은 두 개 나란히 (제품 구성 칸은 한 줄에 하나) */
 @media (max-width:640px){ .pcards.ccards{grid-template-columns:1fr 1fr} .ccard{padding:var(--sp-4)} .pcard img.ccard__logo{height:24px; max-width:110px} .ccard b{font-size:14px} }
+/* 관련 사례 칸 머리 — 로고 왼쪽 · 산업 뱃지 오른쪽 (D-128) */
+.ccard__top{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); min-width:0}
+.ccard__top .tag{flex:none; font-size:var(--text-tag); color:var(--muted)}
+@media (max-width:640px){ .ccard__top{flex-direction:column; align-items:flex-start; gap:var(--sp-2)} }

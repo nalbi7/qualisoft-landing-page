@@ -81,7 +81,7 @@ html[data-theme="dark"] :is(.case, .scard){box-shadow:0 0 0 1px var(--line)}
 @media (hover:hover) and (pointer:fine){ html[data-theme="dark"] :is(a.case, .scard--story):hover{box-shadow:var(--glow)} }
 
 /* 로고 — 고객사 로고는 흰 단색으로(검정 바탕에서 색 로고는 묻힌다). 머리글 로고 · Microsoft 표식은 밝기만 뒤집고 색상은 되돌린다 */
-html[data-theme="dark"] :is(.indcol img, .cogrid img, .cos img, .case__co, .scard__logo, .c2__logo, .logos__track img){filter:brightness(0) invert(1); opacity:.82}
+html[data-theme="dark"] :is(.indcol img, .cogrid img, .cos img, .case__co, .ccard__logo, .scard__logo, .c2__logo, .logos__track img){filter:brightness(0) invert(1); opacity:.82}
 html[data-theme="dark"] .logo img{filter:invert(1) hue-rotate(180deg)}
 /* Microsoft 로고 — 색을 바꾸지 않는다. 공식 흰 글자 판을 겹쳐 두고 투명도로 바꾼다(네 색 사각형은 두 판이 같다) (BD-056) */
 .ms-logo{display:inline-grid; vertical-align:middle}
@@ -111,7 +111,7 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after{
   transition:background-color var(--theme-dur,2.5s) ease, border-color var(--theme-dur,2.5s) ease, opacity var(--theme-dur,2.5s) ease !important;
   -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
 }
-html.theme-fade :is(.indcol img, .cogrid img, .cos img, .case__co, .scard__logo, .c2__logo, .logos__track img, .logo img){
+html.theme-fade :is(.indcol img, .cogrid img, .cos img, .case__co, .ccard__logo, .scard__logo, .c2__logo, .logos__track img, .logo img){
   transition:filter var(--theme-dur,2.5s) ease, opacity var(--theme-dur,2.5s) ease !important;
 }
 

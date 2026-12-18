@@ -1,5 +1,5 @@
 ---
-// 관련 사례 — 머리 아래(옛 「제품 구성」 자리), 제품 구성 칸처럼 회색 바탕 칸 두 개: 고객 로고 + 한 줄 요약 제목만 (D-126, 이전 BD-036 의 전체 사례 카드).
+// 관련 사례 — 머리 아래(옛 「제품 구성」 자리), 제품 구성 칸처럼 회색 바탕 칸 두 개: 고객 로고 · 산업 뱃지 + 한 줄 요약 제목 (다크는 로고 흰색, theme-dark.css) (D-126, 이전 BD-036 의 전체 사례 카드).
 // 「더 보기」는 고객 사례 목록을 이 솔루션으로 거른 상태(?sol=)로 연다. 0편이면 블록째 뺀다
 import type { CollectionEntry } from 'astro:content';
 import { casesFor } from '../../config/cases';
@@ -10,7 +10,12 @@ interface Props { sol: CollectionEntry<'solutions'> }
 const { sol } = Astro.props;
 const loc = Astro.currentLocale;
 const t = useT(loc);
-const cases = (await casesFor(loc)).filter((c) => (c.data.solutions as string[]).includes(sol.id));
+// 이 솔루션 사례 = 기사에 이 솔루션을 단 것 + 솔루션 고객(customers)의 기사 — 고객 사례 목록 ?sol= 필터와 같은 기준(D-129, 예: Power BI → EMS · 종근당고촌재단).
+// 대표 솔루션(기사 첫 솔루션)이 이 솔루션인 기사를 앞에 두고 두 편까지. 다른 솔루션 기사로 빈칸을 채우지 않는다(D-128 1항 되돌림)
+const own = (sol.data.customers ?? []) as string[];
+const cases = (await casesFor(loc)).filter((c) => (c.data.solutions as string[]).includes(sol.id) || own.includes(c.data.customer));
+const lead = (c: (typeof cases)[number]) => (c.data.solutions[0] === sol.id ? 0 : 1);
+const shown = cases.map((c, i) => [c, lead(c) * 1000 + i] as const).sort((x, y) => x[1] - y[1]).slice(0, 2).map(([c]) => c);
 const more = `${lurl(ROUTES.customers, loc)}?sol=${sol.id}`;
 ---
 {cases.length > 0 && (
@@ -20,11 +25,14 @@ const more = `${lurl(ROUTES.customers, loc)}?sol=${sol.id}`;
       <a class="sp2__more" href={more}>{t('solution.cases.more')} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="pcards ccards" data-parity="sol-cases">
-      {cases.slice(0, 2).map((c) => {
+      {shown.map((c) => {
         const logo = logoById(c.data.customer);
         return (
           <a class="pcard ccard" href={lurl(ROUTES.case(c.id), loc)}>
-            <img class:list={['ccard__logo', { 'on-dark': logo.onDark }]} src={logoSrc(logo)} width={logo.w} height={logo.h} alt={logoName(logo, loc)} loading="lazy">
+            <span class="ccard__top">
+              <img class:list={['ccard__logo', { 'on-dark': logo.onDark }]} src={logoSrc(logo)} width={logo.w} height={logo.h} alt={logoName(logo, loc)} loading="lazy">
+              <span class="tag">{t(`ind.${logo.ind}`)}</span>
+            </span>
             <b>{c.data.brief ? tx(c.data.brief, loc) : tx(c.data.title, loc).replace('\n', ' ')}</b>
           </a>
         );
